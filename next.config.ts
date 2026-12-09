@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
 // GitHub Pages serves the site from /cms-aila-prototype. The workflow sets BASE_PATH;
@@ -10,7 +11,8 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath || undefined,
   trailingSlash: true,
   images: { unoptimized: true },
-  env: { NEXT_PUBLIC_BASE_PATH: basePath },
+  // Option B links only show when its folder is present in the project.
+  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SHOW_OPTION_B: existsSync("src/app/option-b") ? "1" : "0" },
 };
 
 export default nextConfig;
