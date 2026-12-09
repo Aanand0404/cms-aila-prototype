@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+/* AILA tokens (documents/aila-style-guide.md). Light is default; dark via [data-theme="dark"] on <html>. */
+:root {
+  --bg: #f4f6f2;
+  --surface: #ffffff;
+  --surface-2: #eef2ec;
+  --border: #dde3d9;
+  --tint: #e8f0e6;
+  --primary: #2d5a47;
+  --primary-hover: #234a3a;
+  --primary-fg: #ffffff;
+  --forest: #1a2e28;
+  --forest-2: #24403a;
+  --ink: #1f3a30;
+  --text: #3c4a44;
+  --muted: #5f6e66;
+  --focus: #396e50;
+  --danger: #b42318;
+  --danger-tint: #fdecea;
+  --warning: #8a5a00;
+  --warning-tint: #fbf1dc;
+  --info: #2f5f73;
+  --info-tint: #e3eef3;
+  --lilac: #5b4a75;
+  --lilac-tint: #efe8f6;
+  --shadow: 0 1px 2px rgba(26, 46, 40, 0.06), 0 4px 16px rgba(26, 46, 40, 0.05);
+}
+
+[data-theme="dark"] {
+  --bg: #0f1814;
+  --surface: #16221d;
+  --surface-2: #1c2b25;
+  --border: #2c3d36;
+  --tint: #1f3429;
+  --primary: #3f7d61;
+  --primary-hover: #4a8b6d;
+  --primary-fg: #ffffff;
+  --forest: #0b1310;
+  --forest-2: #1a2e28;
+  --ink: #e6efe9;
+  --text: #c8d4cd;
+  --muted: #93a59b;
+  --focus: #7cc39b;
+  --danger: #f08a80;
+  --danger-tint: #3a1d1a;
+  --warning: #e7bd6a;
+  --warning-tint: #3a2f17;
+  --info: #8ec0d4;
+  --info-tint: #18303a;
+  --lilac: #c7b6e0;
+  --lilac-tint: #2c2438;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-tint: var(--tint);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-ink: var(--ink);
+  --color-body: var(--text);
+  --color-muted: var(--muted);
+  --color-focus: var(--focus);
+  --color-danger: var(--danger);
+  --color-danger-tint: var(--danger-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-info: var(--info);
+  --color-info-tint: var(--info-tint);
+  --color-lilac: var(--lilac);
+  --color-lilac-tint: var(--lilac-tint);
+  --font-sans: var(--font-body), "Noto Sans", system-ui, sans-serif;
+  --font-display: var(--font-heading), "Space Grotesk", system-ui, sans-serif;
+  --radius-card: 12px;
+  --radius-ctl: 6px;
+  --shadow-card: var(--shadow);
+}
+
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 14px;
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+
+* { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
+
+dialog::backdrop { background: rgba(15, 24, 20, 0.45); backdrop-filter: blur(2px); }
+
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-slide-in { animation: slide-in 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* ---- Option A aliases (additive; maps Option A class names onto the shared tokens above) ---- */
+:root {
+  --sidebar: var(--forest);
+  --sidebar-hover: var(--forest-2);
+  --sidebar-active: #2f5246;
+  --sidebar-text: #d7e3dc;
+}
+[data-theme="dark"] {
+  --sidebar-active: #24403a;
+  --sidebar-text: #c9d8cf;
+}
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-heading: var(--ink);
+  --color-on-primary: var(--primary-fg);
+}
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
+@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--tint) 50%, var(--surface-2) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 4px;
+}
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+.toast-in { animation: toast-in 180ms ease-out; }
