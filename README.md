@@ -13,7 +13,9 @@ Clickable prototype of the Aid A View CMS in AILA's theme, with the Ask AILA sli
 Every push to `main` runs `.github/workflows/deploy.yml`: it builds the static export and publishes it to GitHub Pages at
 `https://aanand0404.github.io/cms-aila-prototype/` (Option A is at `/option-a/`). Progress shows in the repo's Actions tab.
 
-One-off set-up: in the repo go to Settings, Pages, and set Source to **GitHub Actions** (the workflow also tries to do this itself).
+One-off set-up (two steps):
+1. In this repo, create `.github/workflows/deploy.yml` with the contents of `deploy-workflow/deploy.yml` (GitHub web editor: Add file, Create new file, then type the path). It is stored in `deploy-workflow/` because the connection used to create this repo cannot write into `.github/workflows`. If you clone the full project .zip, the file is already in place.
+2. Go to Settings, Pages, and set Source to **GitHub Actions** (the workflow also tries to do this itself).
 
 ## Run locally
 ```bash
