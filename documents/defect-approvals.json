@@ -1,0 +1,47 @@
+{
+  "awaiting_decision": 1,
+  "requests": [
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "4f6a0cab63354c527d2cd94884346fe4",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Existing page (not changed by mission)"
+        ],
+        "evidence": [
+          "documents/screenshots/record-phone-375.png"
+        ],
+        "issue": {
+          "summary": "Title and actions layout",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 53420c31-6887-4b6a-8f2f-0957c7650e07\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/record-phone-375.png"
+          ],
+          "requirements": [
+            "Existing page (not changed by mission)"
+          ]
+        }
+      },
+      "dedupe_key": "4f6a0cab63354c527d2cd94884346fe4"
+    }
+  ]
+}

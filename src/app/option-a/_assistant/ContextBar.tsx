@@ -36,23 +36,23 @@ export function ContextBar({ ctx, scope, onScope, counts }: Props) {
   const total = counts.students + counts.contracts;
 
   return (
-    <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-6 py-4 sm:px-9">
-      <Icon size={20} className="shrink-0 text-muted" aria-hidden />
+    <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-6 py-3">
+      <Icon size={17} className="shrink-0 text-muted" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{label}</p>
-        <p className="truncate text-[15px] text-heading" title={value}>{value}</p>
-        {onRecord && ctx.ref && <p className="truncate text-xs text-muted">{ctx.ref}</p>}
+        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">{label}</p>
+        <p className="truncate text-[13px] text-heading" title={value}>{value}</p>
+        {onRecord && ctx.ref && <p className="truncate text-[11px] text-muted">{ctx.ref}</p>}
       </div>
       <label className="relative shrink-0">
         <span className="sr-only">What Ask AILA should look at</span>
         <select value={scope} onChange={(e) => onScope(e.target.value as Scope)}
-          className="h-10 cursor-pointer appearance-none rounded-md border border-line bg-surface pl-3 pr-9 text-sm text-heading hover:border-primary">
+          className="h-8 cursor-pointer appearance-none rounded-md border border-line bg-surface pl-2.5 pr-8 text-[12px] text-heading hover:border-primary">
           {ctx.kind === "record" && <option value="record">This {ctx.type.toLowerCase()}</option>}
           <option value="all">{total} Records</option>
           <option value="students">{counts.students} Students</option>
           <option value="contracts">{counts.contracts} Contracts</option>
         </select>
-        <ChevronDown size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
+        <ChevronDown size={14} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
       </label>
     </div>
   );

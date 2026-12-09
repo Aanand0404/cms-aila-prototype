@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
-// GitHub Pages serves the site from /cms-aila-prototype. The workflow sets BASE_PATH;
-// locally it is empty so the app runs at http://localhost:3000/.
-const basePath = process.env.BASE_PATH ?? "";
+// Host-agnostic export. BASE_PATH is empty by default (site root: Netlify, Vercel, any static server,
+// EnsembleOn preview). Only the GitHub Pages workflow sets BASE_PATH=/cms-aila-prototype.
+const raw = (process.env.BASE_PATH ?? "").trim().replace(/\/+$/, "");
+const basePath = raw && !raw.startsWith("/") ? `/${raw}` : raw;
 
 const nextConfig: NextConfig = {
   output: "export",

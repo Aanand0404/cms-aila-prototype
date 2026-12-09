@@ -21,7 +21,7 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
 
   return (
     <nav aria-label="Main" className="flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-5">
-      <Link href={A} onClick={onNavigate} className="flex items-center px-2 mb-4" aria-label="AILA CMS, Dashboard">
+      <Link href={A} onClick={onNavigate} className="flex items-center px-2 mb-4" >
         <span className="font-display text-[26px] font-bold tracking-[0.12em] text-white leading-none">AILA</span>
         <span className="ml-2 text-[11px] uppercase tracking-wider text-sidebar-text/80">CMS</span>
       </Link>
