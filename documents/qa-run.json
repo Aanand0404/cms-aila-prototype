@@ -1,0 +1,56 @@
+{
+  "run_id": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+  "build_id": "",
+  "environment": "",
+  "generated_at": "2026-12-09T10:59:27+00:00",
+  "status": "failed",
+  "counts": {
+    "fail": 1,
+    "blocked": 4,
+    "pass": 20
+  },
+  "open_by_severity": {
+    "low": 3
+  },
+  "requirements_covered": [
+    "Close via X",
+    "Deep links and refresh",
+    "Done-when 1",
+    "Done-when 2",
+    "Existing page (not changed by mission)",
+    "Focus trapped and returned to button",
+    "Option A pages",
+    "Phone nice to have",
+    "Record context",
+    "Resets on role change",
+    "Root index.html",
+    "Slide-over opens from right",
+    "Trigger selector",
+    "Works on every page"
+  ],
+  "requirements_failed": [
+    "Existing page (not changed by mission)"
+  ],
+  "testers": [
+    "Check the screens and states",
+    "QA, redeploy preview, package zip and open the pull request"
+  ],
+  "checks": 26,
+  "evidence": [
+    "None",
+    "documents/screenshots/ask-aila-admin-qa-1440.png",
+    "documents/screenshots/ask-aila-record-qa-1440.png",
+    "documents/screenshots/ask-aila-sat-1440.png",
+    "documents/screenshots/dashboard-1440.png",
+    "documents/screenshots/final-ask-aila-admin-1440.png",
+    "documents/screenshots/final-ask-aila-record-1440.png",
+    "documents/screenshots/final-ask-aila-reply-1440.png",
+    "documents/screenshots/final-ask-aila-sat-1440.png",
+    "documents/screenshots/final-ask-aila-sat-dark-1440.png",
+    "documents/screenshots/final-ask-aila-student-record-1440.png",
+    "documents/screenshots/final-index-1440.png",
+    "documents/screenshots/index-1440.png",
+    "documents/screenshots/record-phone-375.png"
+  ],
+  "report": "documents/qa-report.csv"
+}

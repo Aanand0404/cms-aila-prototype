@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { useRole } from "@/kit/role/RoleContext";
 import type { Reply } from "./answers";
 
 export type Message = { id: string; from: "user" | "aila"; text: string; link?: Reply["link"] };
@@ -55,6 +56,17 @@ export function AssistantProvider({ children }: { children: ReactNode }) {
     setTyping(false);
   };
   useEffect(() => () => { if (timer.current) clearTimeout(timer.current); }, []);
+
+  // A new role starts a fresh conversation: one role never sees the other's messages or history.
+  const { role } = useRole();
+  const lastRole = useRef(role);
+  useEffect(() => {
+    if (lastRole.current === role) return;
+    lastRole.current = role;
+    stopTyping();
+    setMessages([]);
+    setHistory(SEED);
+  }, [role]);
 
   const openPanel = useCallback(() => {
     opener.current = document.activeElement as HTMLElement | null;

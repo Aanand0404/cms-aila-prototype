@@ -6,6 +6,14 @@ const OPTIONS = [
   { href: "/option-b", label: "Option B", name: "Task-first Workspace", icon: ListTodo, text: "Built around what needs you today: slim top bar, task inbox with inline actions, side-panel details and drop-anywhere upload." },
 ];
 
+const PAGES = [
+  ["/option-a", "Dashboard"], ["/option-a/students", "Students"], ["/option-a/companies", "Companies"],
+  ["/option-a/contracts", "Contracts"], ["/option-a/contracts/new", "New contract"], ["/option-a/compliance", "Compliance"],
+  ["/option-a/approvals", "Approvals"], ["/option-a/variations", "Variations"], ["/option-a/users", "Users"],
+  ["/option-a/import", "Import"], ["/option-a/bulk-upload", "Bulk upload"], ["/option-a/notifications", "Notifications"],
+  ["/option-a/login", "Login"],
+];
+
 export default function Landing() {
   return (
     <main className="mx-auto flex min-h-screen max-w-[1040px] flex-col justify-center px-6 py-16">
@@ -23,6 +31,12 @@ export default function Landing() {
           </Link>
         ))}
       </div>
+      <h2 className="mb-3 mt-10 text-lg font-bold">Option A pages</h2>
+      <ul className="flex flex-wrap gap-2">
+        {PAGES.map(([href, label]) => (
+          <li key={href}><Link href={href} className="inline-block rounded-[6px] border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">{label}</Link></li>
+        ))}
+      </ul>
     </main>
   );
 }

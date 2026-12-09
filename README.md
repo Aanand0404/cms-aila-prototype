@@ -29,6 +29,21 @@ npm run serve        # http://localhost:3000
 ```
 The Pages build sets `BASE_PATH=/cms-aila-prototype`; locally it is empty.
 
+## Deploy to Netlify or Vercel
+The export is host-agnostic: it uses no base path by default, so it works at the root of any static host. Only the GitHub Pages workflow sets `BASE_PATH=/cms-aila-prototype`. Every route is exported as `folder/index.html` (`trailingSlash: true`), the home page is `out/index.html` and unknown addresses use `out/404.html`.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output / publish folder | `out` |
+| Node version | 20 or later |
+
+- **Netlify, drag and drop:** run `npm install && npm run build`, then drag the `out/` folder onto https://app.netlify.com/drop.
+- **Netlify, connect the repo:** Add new site, Import from Git, pick the repo. `netlify.toml` already sets the build command, the `out` publish folder and the 404 fallback (`public/_redirects` is copied into `out/` too).
+- **Vercel:** Add New Project, import the repo. `vercel.json` sets the build command, `outputDirectory: "out"`, `trailingSlash: true` and `cleanUrls: false`. Framework preset can stay on Next.js or Other.
+- **Any static server or preview:** serve the contents of `out/` at the site root (`npm run serve`). Do not serve the project folder or `public/`.
+- **GitHub Pages:** `BASE_PATH=/cms-aila-prototype npm run build` (the workflow does this).
+
 ## Zip
 `npm run zip` creates `cms-aila-prototype.zip` (source only).
 
