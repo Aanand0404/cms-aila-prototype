@@ -2,19 +2,21 @@
   "run_id": "53420c31-6887-4b6a-8f2f-0957c7650e07",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-09T10:45:25+00:00",
+  "generated_at": "2026-12-09T10:59:27+00:00",
   "status": "failed",
   "counts": {
     "fail": 1,
-    "blocked": 2,
-    "pass": 8
+    "blocked": 4,
+    "pass": 20
   },
   "open_by_severity": {
-    "low": 1
+    "low": 3
   },
   "requirements_covered": [
     "Close via X",
     "Deep links and refresh",
+    "Done-when 1",
+    "Done-when 2",
     "Existing page (not changed by mission)",
     "Focus trapped and returned to button",
     "Option A pages",
@@ -30,15 +32,23 @@
     "Existing page (not changed by mission)"
   ],
   "testers": [
-    "Check the screens and states"
+    "Check the screens and states",
+    "QA, redeploy preview, package zip and open the pull request"
   ],
-  "checks": 12,
+  "checks": 26,
   "evidence": [
     "None",
     "documents/screenshots/ask-aila-admin-qa-1440.png",
     "documents/screenshots/ask-aila-record-qa-1440.png",
     "documents/screenshots/ask-aila-sat-1440.png",
     "documents/screenshots/dashboard-1440.png",
+    "documents/screenshots/final-ask-aila-admin-1440.png",
+    "documents/screenshots/final-ask-aila-record-1440.png",
+    "documents/screenshots/final-ask-aila-reply-1440.png",
+    "documents/screenshots/final-ask-aila-sat-1440.png",
+    "documents/screenshots/final-ask-aila-sat-dark-1440.png",
+    "documents/screenshots/final-ask-aila-student-record-1440.png",
+    "documents/screenshots/final-index-1440.png",
     "documents/screenshots/index-1440.png",
     "documents/screenshots/record-phone-375.png"
   ],
