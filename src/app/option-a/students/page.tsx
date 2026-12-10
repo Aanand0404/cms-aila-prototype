@@ -16,7 +16,7 @@ import { Card, Facts, Pager, SampleTag } from "../_components/ui";
 import { A } from "../_components/nav";
 import { useAssistant } from "../_assistant/AssistantProvider";
 
-const tone: Record<Placement, "green" | "blue" | "lilac" | "grey" | "amber"> = { Signed: "green", Issued: "blue", Placed: "lilac", "No company yet": "amber", Draft: "grey" };
+const tone: Record<Placement, "green" | "blue" | "grey" | "amber"> = { Signed: "green", Issued: "blue", Placed: "grey", "No company yet": "amber", Draft: "grey" };
 
 export default function Students() {
   const params = useSearchParams();
@@ -36,13 +36,13 @@ export default function Students() {
     setTried(true);
     if (!form.name.trim()) return;
     setList((l) => [{ ...seed[0], id: `s-new-${Date.now()}`, name: form.name.trim(), email: form.email, degree: form.degree, companyId: "" }, ...l]);
-    toast.success(`${form.name.trim()} added (sample, not saved).`);
+    toast.success(`${form.name.trim()} added (sample).`);
     setForm({ name: "", email: "", phone: "", degree: "", sid: "" }); setTried(false); setAdding(false);
   };
   const f = open ? studentFacts(open) : null;
   return (
     <>
-      <PageHeader title="Students" badge={<SampleTag />} subtitle="Every student, their degree and where they are placed." primary={<Button icon={Plus} onClick={() => setAdding(true)}>Add student</Button>} />
+      <PageHeader title="Students" badge={<SampleTag />} primary={<Button icon={Plus} onClick={() => setAdding(true)}>Add student</Button>} />
       <div className="relative w-full max-w-[360px] mb-4">
         <label htmlFor="s-q" className="sr-only">Search students</label>
         <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted" aria-hidden />
@@ -57,7 +57,7 @@ export default function Students() {
               <td className="px-5">{s.email}</td><td className="px-5">{s.degree}</td>
               <td className="px-5">{p === "No company yet" || !s.companyId ? "None" : <Link href={`${A}/companies?id=${s.companyId}`} className="hover:underline">{companyName(s.companyId)}</Link>}</td>
               <td className="px-5"><Pill tone={tone[p]}>{p}</Pill></td>
-              <td className="px-5"><Link href={`${A}/students?id=${s.id}`} scroll={false} aria-label={`View ${s.name}`} title="View student" className="inline-flex w-8 h-8 items-center justify-center rounded-[6px] border border-line hover:bg-surface"><Eye size={16} aria-hidden /></Link></td>
+              <td className="px-5"><Link href={`${A}/students?id=${s.id}`} scroll={false} aria-label={`View ${s.name}`} title="View student" className="inline-flex w-8 h-8 items-center justify-center rounded-[6px] hover:bg-surface-2"><Eye size={16} aria-hidden /></Link></td>
             </tr>); })}</tbody>
         </table></div>
         {rows.length === 0 && <p className="py-6 text-center text-muted text-[14px]">No students match “{q}”.</p>}
@@ -65,20 +65,19 @@ export default function Students() {
       </Card>
 
       <Dialog open={!!openId && !assistant.open} onClose={close} title={open?.name ?? "Student not found"} wide footer={<>{open && <Button variant="secondary" icon={Sparkles} onClick={assistant.openPanel}>Ask AILA</Button>}<Button variant="secondary" onClick={close}>Close</Button></>}>
-        {!open || !f ? <p className="text-[14px] text-muted">This student does not exist or was removed.</p> : (
+        {!open || !f ? <p className="text-[14px] text-muted">Student not found.</p> : (
           <>
             <Facts items={[["Email", open.email], ["Contact number", f.phone], ["Degree programme", open.degree], ["Student ID", f.studentId]]} />
             <h3 className="font-bold text-[15px] mt-6 mb-2">Placements</h3>
-            <table className="w-full text-[13px]"><thead><tr className="text-left text-muted">{["Project", "Company", "Status"].map((h) => <th key={h} className="py-2 font-semibold">{h}</th>)}</tr></thead>
-              <tbody>{placementsFor(open).map((k) => <tr key={k.id} className="border-t border-line"><td className="py-2.5"><Link href={`${A}/contracts?id=${k.id}`} className="font-semibold hover:underline">{k.title}</Link></td><td>{byId(companies, k.companyId)?.name}</td><td><StatusPill status={contractStatusLabel(k.status)} /></td></tr>)}</tbody></table>
+            {placementsFor(open).length === 0 ? <p className="text-[14px] text-muted">No placements.</p> : <table className="w-full text-[13px]"><thead><tr className="text-left text-muted">{["Project", "Company", "Status"].map((h) => <th key={h} className="py-2 font-semibold">{h}</th>)}</tr></thead>
+              <tbody>{placementsFor(open).map((k) => <tr key={k.id} className="border-t border-line"><td className="py-2.5"><Link href={`${A}/contracts?id=${k.id}`} className="font-semibold hover:underline">{k.title}</Link></td><td>{byId(companies, k.companyId)?.name}</td><td><StatusPill status={contractStatusLabel(k.status)} /></td></tr>)}</tbody></table>}
           </>
         )}
       </Dialog>
 
       <Dialog open={adding} onClose={() => setAdding(false)} title="Add a student" footer={<><Button variant="secondary" onClick={() => setAdding(false)}>Cancel</Button><Button onClick={add}>Add student</Button></>}>
-        <p className="text-[13px] text-muted mb-4">A name is required. Everything else can be filled in later.</p>
         <div className="space-y-4">
-          <TextField id="st-name" label="Full name" required maxLength={120} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={tried && !form.name.trim() ? "Enter the student's full name." : undefined} />
+          <TextField id="st-name" label="Full name" required maxLength={120} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} error={tried && !form.name.trim() ? "Enter a full name." : undefined} />
           <TextField id="st-email" label="Email" type="email" maxLength={160} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} />
           <TextField id="st-phone" label="Contact number" inputMode="tel" maxLength={30} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} />
           <TextField id="st-degree" label="Degree programme" maxLength={120} value={form.degree} onChange={(e) => setForm({ ...form, degree: e.target.value })} />

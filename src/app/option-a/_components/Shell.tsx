@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Leaf } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Sidebar } from "./Sidebar";
 import { PrototypeBar } from "./PrototypeBar";
 import { TopBar } from "./TopBar";
@@ -22,18 +22,18 @@ export function Shell({ children }: { children: React.ReactNode }) {
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-surface focus:p-2">Skip to content</a>
       <PrototypeBar />
       {/* Phone top bar (cheap phone support) */}
-      <div className="lg:hidden flex items-center justify-between h-14 px-4 bg-sidebar text-white">
-        <Link href={A} className="flex items-center gap-2 font-display font-bold"><Leaf size={18} className="text-[#9cc79a]" aria-hidden />CMS</Link>
+      <header className="lg:hidden flex items-center justify-between h-14 px-4 bg-sidebar text-sidebar-text on-dark">
+        <Link href={A} className="flex items-center gap-2 font-display font-bold">AILA <span className="text-sidebar-muted text-[13px] font-normal">CMS</span></Link>
         <div className="flex items-center gap-3">
           <AskAilaButton compact />
-          <button onClick={() => setMenu(true)} className="inline-flex items-center gap-2 text-[14px]" aria-label="Open menu"><Menu size={20} aria-hidden />Menu</button>
+          <button onClick={() => setMenu(true)} className="inline-flex h-9 items-center gap-2 px-1 text-[14px]"><Menu size={20} aria-hidden />Menu</button>
         </div>
-      </div>
+      </header>
       {menu && (
         <div className="lg:hidden fixed inset-0 z-50">
-          <div className="absolute inset-0 bg-black/40" onClick={() => setMenu(false)} aria-hidden />
+          <div className="absolute inset-0 bg-forest/45" onClick={() => setMenu(false)} aria-hidden />
           <div className="absolute inset-y-0 left-0 w-[280px]">
-            <button onClick={() => setMenu(false)} className="absolute top-4 right-3 z-10 text-white" aria-label="Close menu"><X size={20} /></button>
+            <button onClick={() => setMenu(false)} className="on-dark absolute top-3 right-3 z-10 inline-flex w-8 h-8 items-center justify-center text-sidebar-text" aria-label="Close menu"><X size={20} aria-hidden /></button>
             <Sidebar onNavigate={() => setMenu(false)} />
           </div>
         </div>

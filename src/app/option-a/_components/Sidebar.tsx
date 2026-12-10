@@ -20,20 +20,17 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const link = "flex items-center gap-3 h-10 px-3 rounded-[8px] text-[14px] border";
 
   return (
-    <nav aria-label="Main" className="flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-5">
+    <nav aria-label="Main" className="on-dark flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-6">
       <Link href={A} onClick={onNavigate} className="flex items-center px-2 mb-4" >
-        <span className="font-display text-[26px] font-bold tracking-[0.12em] text-white leading-none">AILA</span>
-        <span className="ml-2 text-[11px] uppercase tracking-wider text-sidebar-text/80">CMS</span>
+        <span className="font-display text-[26px] font-bold tracking-[0.12em] text-sidebar-text leading-none">AILA</span>
+        <span className="ml-2 text-[12px] uppercase tracking-wider text-sidebar-muted">CMS</span>
       </Link>
-      <div className="flex items-center gap-2.5 rounded-[8px] bg-sidebar-hover px-3 py-2 mb-4">
-        <span className="w-8 h-8 rounded-[6px] bg-[#9cc79a] text-sidebar font-bold text-[12px] flex items-center justify-center">{ORG.initials}</span>
-        <div className="min-w-0"><p className="text-white text-[13px] font-semibold truncate">{ORG.name}</p><p className="text-[10px] uppercase tracking-wider">{ORG.sub}</p></div>
-      </div>
+      <p className="px-3 mb-5 text-[13px] text-sidebar-muted truncate">{ORG.name}</p>
       {NAV_GROUPS.map((g) => {
         const items = g.items.filter((n) => !n.adminOnly || isAdmin);
         return (
           <div key={g.title} className="mb-3">
-            <p className="px-3 mb-1 text-[11px] uppercase tracking-wider text-sidebar-text/70">{g.title}</p>
+            <p className="px-3 mb-1 text-[12px] text-sidebar-muted">{g.title}</p>
             <ul className="space-y-0.5">
               {items.map((item) => {
                 const active = isActive(item, path);
@@ -42,10 +39,10 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 return (
                   <li key={item.href}>
                     <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-                      className={`${link} ${active ? "bg-sidebar-active border-[#3f6b5b] text-white font-semibold" : "border-transparent hover:bg-sidebar-hover"}`}>
+                      className={`${link} ${active ? "bg-sidebar-active border-sidebar-active-border font-semibold" : "border-transparent hover:bg-sidebar-hover"}`}>
                       <Icon size={18} aria-hidden />
                       <span className="flex-1">{item.label}</span>
-                      {count > 0 && <span className="min-w-6 h-6 px-1.5 rounded-full bg-[#9cc79a] text-sidebar text-[12px] font-bold flex items-center justify-center" aria-label={`${count} new`}>{count}</span>}
+                      {count > 0 && <span className="text-[13px] text-sidebar-muted">{count}<span className="sr-only"> new</span></span>}
                     </Link>
                   </li>
                 );
@@ -59,11 +56,11 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
       })}
       <div className="mt-auto space-y-1 pt-4">
         <Link href={`${A}/login`} className={`${link} border-transparent hover:bg-sidebar-hover`}><LogOut size={18} aria-hidden />Sign out</Link>
-        <div className="flex items-center gap-3 rounded-[8px] bg-sidebar-hover px-3 py-2.5">
-          <span className="w-9 h-9 rounded-full bg-[#9cc79a] text-sidebar font-bold flex items-center justify-center text-[13px]">{initials}</span>
+        <div className="flex items-center gap-3 border-t border-sidebar-border px-3 pt-4 mt-2">
+          <span className="w-9 h-9 rounded-full bg-sidebar-active text-sidebar-text font-semibold flex items-center justify-center text-[13px]" aria-hidden>{initials}</span>
           <div className="min-w-0">
-            <p className="text-white text-[13px] font-semibold truncate">{userName}</p>
-            <p className="text-[12px] text-sidebar-text/80">{role === "SAT" ? "Strategic Advisor (SAT)" : "University Admin"}</p>
+            <p className="text-[13px] font-semibold truncate">{userName}</p>
+            <p className="text-[12px] text-sidebar-muted">{role === "SAT" ? "Strategic Advisor (SAT)" : "Admin"}</p>
           </div>
         </div>
       </div>

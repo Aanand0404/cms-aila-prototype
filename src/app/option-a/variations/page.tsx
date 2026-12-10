@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { Plus, Info, GitPullRequestArrow } from "lucide-react";
+import { Plus, GitPullRequestArrow } from "lucide-react";
 import { useStore } from "@/kit/data/store";
 import { contracts, companyName, ukDate } from "@/kit/data/sample";
 import { variationKind } from "@/kit/data/cms";
@@ -21,12 +21,9 @@ export default function Variations() {
   const rows = tab === "field" ? field : agreements;
   return (
     <>
-      <PageHeader title="Variations" badge={<SampleTag />} subtitle="Changes to dates, hours, location and contact details on an issued document."
+      <PageHeader title="Variations" badge={<SampleTag />}
         primary={<Button icon={Plus} onClick={() => openPanel()}>Request a change</Button>} />
-      <div className="flex items-start gap-3">
-        <Tabs base={`${A}/variations`} active={tab} tabs={[{ key: "field", label: "Field variations", count: field.length }, { key: "agreements", label: "Variation Agreements", count: agreements.length }]} />
-        <span className="mt-2 text-muted" title="Field variations change dates, hours, location or contacts. Variation Agreements change contract terms and need signing."><Info size={18} aria-label="About variations" /></span>
-      </div>
+      <Tabs base={`${A}/variations`} active={tab} tabs={[{ key: "field", label: "Field variations", count: field.length }, { key: "agreements", label: "Variation Agreements", count: agreements.length }]} />
       <Card>
         {rows.length === 0 ? <EmptyState icon={GitPullRequestArrow} message="No variations requested." actionLabel="Request a change" onAction={() => openPanel()} /> : (
           <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[760px]">

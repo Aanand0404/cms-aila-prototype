@@ -9,7 +9,7 @@ const variants: Record<Variant, string> = {
   primary: "bg-primary text-on-primary hover:bg-primary-hover",
   secondary: "bg-surface text-heading border border-line hover:bg-surface-2",
   ghost: "text-heading hover:bg-surface-2",
-  danger: "bg-danger text-white hover:opacity-90 dark:text-[#1a0f0e]",
+  danger: "bg-danger text-on-primary hover:opacity-90",
 };
 
 type Common = { variant?: Variant; icon?: LucideIcon; children: React.ReactNode; className?: string };

@@ -16,13 +16,25 @@ export type MenuItem = {
 export function MoreMenu({ items, label = "More actions", compact = false }: { items: MenuItem[]; label?: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const visible = items.filter((i) => !i.hidden);
 
   useEffect(() => {
     if (!open) return;
     const onDoc = (e: MouseEvent) => { if (!ref.current?.contains(e.target as Node)) setOpen(false); };
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    const items = () => Array.from(ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+    items()[0]?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); trigger.current?.focus(); return; }
+      if (e.key === "Tab") { setOpen(false); return; }
+      const list = items();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      if (e.key === "ArrowDown") { e.preventDefault(); list[(i + 1) % list.length]?.focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); list[(i - 1 + list.length) % list.length]?.focus(); }
+      if (e.key === "Home") { e.preventDefault(); list[0]?.focus(); }
+      if (e.key === "End") { e.preventDefault(); list[list.length - 1]?.focus(); }
+    };
     document.addEventListener("mousedown", onDoc);
     document.addEventListener("keydown", onKey);
     return () => { document.removeEventListener("mousedown", onDoc); document.removeEventListener("keydown", onKey); };
@@ -33,6 +45,7 @@ export function MoreMenu({ items, label = "More actions", compact = false }: { i
   return (
     <div className="relative" ref={ref}>
       <button
+        ref={trigger}
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
@@ -49,17 +62,19 @@ export function MoreMenu({ items, label = "More actions", compact = false }: { i
         {!compact && <span>More</span>}
       </button>
       {open && (
-        <div role="menu" className="absolute right-0 z-40 mt-1 min-w-[220px] card p-1">
+        <div role="menu" aria-label={label} className="absolute right-0 z-40 mt-1 min-w-[220px] card p-1">
           {visible.map((item) => {
             const Icon = item.icon;
             return (
               <button
                 key={item.label}
                 role="menuitem"
+                tabIndex={-1}
                 type="button"
                 onClick={(e) => {
                   e.stopPropagation();
                   setOpen(false);
+                  trigger.current?.focus();
                   if (item.href) router.push(item.href);
                   item.onSelect?.();
                 }}

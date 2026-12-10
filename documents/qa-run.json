@@ -1,41 +1,61 @@
 {
-  "run_id": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+  "run_id": "18e7d726-a51e-493c-85b5-1b85005acd94",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-09T10:59:27+00:00",
+  "generated_at": "2026-12-10T13:18:39+00:00",
   "status": "failed",
   "counts": {
-    "fail": 1,
-    "blocked": 4,
-    "pass": 20
+    "fail": 6,
+    "blocked": 5,
+    "pass": 29
   },
   "open_by_severity": {
-    "low": 3
+    "medium": 2,
+    "low": 6
   },
   "requirements_covered": [
+    "AC-1",
+    "AC-2",
+    "AC-4",
+    "AC-4 no colour-only meaning",
+    "Ask AILA must not change",
     "Close via X",
     "Deep links and refresh",
     "Done-when 1",
     "Done-when 2",
     "Existing page (not changed by mission)",
     "Focus trapped and returned to button",
+    "Loading, empty and error states",
     "Option A pages",
+    "Phone must not break",
     "Phone nice to have",
     "Record context",
     "Resets on role change",
     "Root index.html",
+    "Shorter empty states",
     "Slide-over opens from right",
+    "Success metric: 0 axe violations of any severity",
     "Trigger selector",
-    "Works on every page"
+    "Verify: all routes load",
+    "WCAG 2.2 AA",
+    "Works on every page",
+    "fewer borders and words",
+    "one primary button",
+    "visible focus states"
   ],
   "requirements_failed": [
-    "Existing page (not changed by mission)"
+    "AC-2",
+    "AC-4",
+    "Existing page (not changed by mission)",
+    "Loading, empty and error states",
+    "Success metric: 0 axe violations of any severity",
+    "fewer borders and words"
   ],
   "testers": [
     "Check the screens and states",
     "QA, redeploy preview, package zip and open the pull request"
   ],
-  "checks": 26,
+  "checks": 41,
   "evidence": [
     "None",
     "documents/screenshots/ask-aila-admin-qa-1440.png",
@@ -50,6 +70,15 @@
     "documents/screenshots/final-ask-aila-student-record-1440.png",
     "documents/screenshots/final-index-1440.png",
     "documents/screenshots/index-1440.png",
+    "documents/screenshots/qa/ask-aila-1440.png",
+    "documents/screenshots/qa/ask-aila-open-1440.png",
+    "documents/screenshots/qa/ask-aila-phone-375.png",
+    "documents/screenshots/qa/contracts-error-1440.png",
+    "documents/screenshots/qa/dashboard-phone-375.png",
+    "documents/screenshots/qa/login-1440.png",
+    "documents/screenshots/qa/students-empty-1440.png",
+    "documents/screenshots/qa/students-loading-1440.png",
+    "documents/screenshots/qa/students-phone-375.png",
     "documents/screenshots/record-phone-375.png"
   ],
   "report": "documents/qa-report.csv"
