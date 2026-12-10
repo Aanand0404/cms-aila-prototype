@@ -11,7 +11,7 @@ export function Dialog({ open, onClose, title, children, footer, wide = false }:
     if (!open) return;
     const prev = document.activeElement as HTMLElement | null;
     const node = ref.current;
-    const focusables = () => Array.from(node?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea") ?? []).filter((el) => !el.hasAttribute("disabled"));
+    const focusables = () => Array.from(node?.querySelectorAll<HTMLElement>("button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])") ?? []).filter((el) => !el.hasAttribute("disabled"));
     (focusables()[1] ?? focusables()[0])?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -30,11 +30,11 @@ export function Dialog({ open, onClose, title, children, footer, wide = false }:
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div className="absolute inset-0 bg-[#0d1a15]/50 backdrop-blur-[2px]" onClick={onClose} aria-hidden />
-      <div ref={ref} role="dialog" aria-modal="true" aria-label={title} className={`relative card w-full ${wide ? "max-w-[640px]" : "max-w-[460px]"} p-6`}>
+      <div className="absolute inset-0 bg-forest/45" onClick={onClose} aria-hidden />
+      <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="dialog-title" className={`relative w-full rounded-[12px] bg-surface ${wide ? "max-w-[640px]" : "max-w-[460px]"} p-7 max-h-[90vh] overflow-y-auto`}>
         <div className="flex items-start justify-between gap-4 mb-4">
-          <h2 className="text-[20px] font-bold">{title}</h2>
-          <button onClick={onClose} aria-label="Close" title="Close" className="text-muted hover:text-heading p-1"><X size={20} /></button>
+          <h2 id="dialog-title" className="text-[20px] font-bold">{title}</h2>
+          <button onClick={onClose} aria-label="Close" title="Close" className="inline-flex w-8 h-8 items-center justify-center rounded-[6px] text-heading hover:bg-surface-2"><X size={20} aria-hidden /></button>
         </div>
         <div className="text-[14px] text-body">{children}</div>
         {footer && <div className="mt-6 flex justify-end gap-3">{footer}</div>}
@@ -83,9 +83,9 @@ export function ConfirmDialog({ open, onClose, onConfirm, title, body, confirmLa
               className="w-full rounded-[6px] border border-line bg-surface px-3 py-2 text-[14px] text-heading"
             />
             {touched && tooShort ? (
-              <p className="mt-1 text-[12px] text-danger">Enter at least {reasonMin} characters so the submitter knows what to fix.</p>
+              <p className="mt-1 text-[13px] text-danger">At least {reasonMin} characters.</p>
             ) : (
-              <p className="mt-1 text-[12px] text-muted">The submitter sees this reason.</p>
+              <p className="mt-1 text-[13px] text-muted">Shown to the submitter.</p>
             )}
           </div>
         )}

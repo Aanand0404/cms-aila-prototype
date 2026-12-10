@@ -17,7 +17,7 @@ import { HistoryList } from "./HistoryList";
 import { suggestedPrompts } from "./prompts";
 import { useFocusTrap } from "./useFocusTrap";
 
-const TOOL_BTN = "inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-surface px-2.5 text-[13px] text-heading hover:border-primary hover:bg-tint";
+const TOOL_BTN = "inline-flex h-9 items-center gap-1.5 rounded-md border border-line bg-surface px-3 text-[13px] text-heading hover:bg-tint";
 
 /** Mounted by the Option A shell; renders only while open. */
 export function AskAilaPanel() {
@@ -77,7 +77,7 @@ function PanelBody() {
       <div aria-hidden onClick={close}
         className={`absolute inset-0 bg-forest/25 backdrop-blur-[6px] transition-opacity duration-[280ms] motion-reduce:transition-none ${shown ? "opacity-100" : "opacity-0"}`} />
       <div ref={panel} role="dialog" aria-modal="true" aria-labelledby="ask-aila-title"
-        className={`absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-[color-mix(in_srgb,var(--surface)_55%,var(--bg))] shadow-2xl transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none sm:w-[490px] ${shown ? "translate-x-0" : "translate-x-full"}`}>
+        className={`absolute inset-y-0 right-0 flex w-full flex-col border-l border-line bg-bg transition-transform duration-[280ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none sm:w-[490px] ${shown ? "translate-x-0" : "translate-x-full"}`}>
         <header className="flex items-center gap-4 border-b border-line px-6 py-4">
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-tint text-primary" aria-hidden>
             <Sparkles size={18} strokeWidth={1.5} />
@@ -104,11 +104,11 @@ function PanelBody() {
         </div>
 
         {confirmDelete && (
-          <div role="alertdialog" aria-label="Delete conversation" className="flex flex-wrap items-center gap-3 border-b border-line bg-danger-tint px-6 py-3 text-sm text-heading">
-            <span className="flex-1">Delete this conversation? This cannot be undone.</span>
+          <div role="alertdialog" aria-label="Delete conversation" className="flex flex-wrap items-center gap-3 border-b border-line bg-surface-2 px-6 py-3 text-sm text-heading">
+            <span className="flex-1">Delete this conversation?</span>
             <button type="button" autoFocus onClick={() => setConfirmDelete(false)} className="h-9 rounded-md border border-line bg-surface px-3">Cancel</button>
             <button type="button" onClick={() => { a.deleteConversation(); setConfirmDelete(false); toast.success("Conversation deleted"); input.current?.focus(); }}
-              className="h-9 rounded-md bg-danger px-3 font-semibold text-white">Delete</button>
+              className="h-9 rounded-md bg-danger px-3 font-semibold text-on-primary">Delete</button>
           </div>
         )}
 

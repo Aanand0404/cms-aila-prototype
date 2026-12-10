@@ -1,12 +1,228 @@
 {
-  "awaiting_decision": 1,
+  "awaiting_decision": 6,
   "requests": [
     {
       "action": "file_defect",
       "target_resource": "jira",
       "risk_classification": "low",
       "requester_agent": "QA Engineer",
-      "mission_ref": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Medium severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "b2f5eee6c4c3ee8d786109eadf8b7726",
+        "severity": "Medium",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Loading, empty and error states"
+        ],
+        "evidence": [
+          "documents/screenshots/qa/contracts-error-1440.png"
+        ],
+        "issue": {
+          "summary": "List state buttons change the page",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** List state buttons change the page\n**Where.** Prototype bar: List state (Loading, Empty, Error)\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Connect the list-state control to the lists, or remove it. I did not check whether it was already inert before this mission\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: Loading, empty and error states\n\n**Evidence.**\n- documents/screenshots/qa/contracts-error-1440.png",
+          "issueType": "Bug",
+          "priority": "Medium",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": true,
+          "severity": "Medium",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa/contracts-error-1440.png"
+          ],
+          "requirements": [
+            "Loading, empty and error states"
+          ]
+        }
+      },
+      "dedupe_key": "b2f5eee6c4c3ee8d786109eadf8b7726"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Medium severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "8b23ca1661f95f9cd6daa38f26e73b6b",
+        "severity": "Medium",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "AC-2",
+          "fewer borders and words"
+        ],
+        "evidence": [
+          "documents/screenshots/qa/ask-aila-1440.png"
+        ],
+        "issue": {
+          "summary": "One search per screen",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** One search per screen\n**Where.** Students\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Keep one search; hide the top bar search on pages that have their own\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: AC-2, fewer borders and words\n\n**Evidence.**\n- documents/screenshots/qa/ask-aila-1440.png",
+          "issueType": "Bug",
+          "priority": "Medium",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": true,
+          "severity": "Medium",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa/ask-aila-1440.png"
+          ],
+          "requirements": [
+            "AC-2",
+            "fewer borders and words"
+          ]
+        }
+      },
+      "dedupe_key": "8b23ca1661f95f9cd6daa38f26e73b6b"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "b57f1155a5fbda69d7b8f3dc3f6fb0e0",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "AC-4",
+          "Success metric: 0 axe violations of any severity"
+        ],
+        "evidence": [
+          "documents/screenshots/qa/ask-aila-1440.png"
+        ],
+        "issue": {
+          "summary": "axe-core with all rules, including best practice",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** axe-core with all rules, including best practice\n**Where.** All routes\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Put the top bar inside a <header> landmark (or the bell link inside the nav or main landmark)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: AC-4, Success metric: 0 axe violations of any severity\n\n**Evidence.**\n- documents/screenshots/qa/ask-aila-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa/ask-aila-1440.png"
+          ],
+          "requirements": [
+            "AC-4",
+            "Success metric: 0 axe violations of any severity"
+          ]
+        }
+      },
+      "dedupe_key": "b57f1155a5fbda69d7b8f3dc3f6fb0e0"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "88bc85167d7bc6eb70491482b2f69608",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "AC-4",
+          "Success metric: 0 axe violations of any severity"
+        ],
+        "evidence": [
+          "documents/screenshots/qa/login-1440.png"
+        ],
+        "issue": {
+          "summary": "axe all rules on the login page",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** axe all rules on the login page\n**Where.** /option-a/login/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Make the login panel a div or section, not a second main; give the login page an h1 at phone width\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: AC-4, Success metric: 0 axe violations of any severity\n\n**Evidence.**\n- documents/screenshots/qa/login-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa/login-1440.png"
+          ],
+          "requirements": [
+            "AC-4",
+            "Success metric: 0 axe violations of any severity"
+          ]
+        }
+      },
+      "dedupe_key": "88bc85167d7bc6eb70491482b2f69608"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "b66dd8b1e38a5c5af04fdf7d8aaf3a61",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "AC-2"
+        ],
+        "evidence": [
+          "documents/screenshots/qa/ask-aila-1440.png"
+        ],
+        "issue": {
+          "summary": "Top bar under the prototype bar",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Top bar under the prototype bar\n**Where.** Students (scrolled)\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Offset the sticky top bar by the prototype bar height\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: AC-2\n\n**Evidence.**\n- documents/screenshots/qa/ask-aila-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa/ask-aila-1440.png"
+          ],
+          "requirements": [
+            "AC-2"
+          ]
+        }
+      },
+      "dedupe_key": "b66dd8b1e38a5c5af04fdf7d8aaf3a61"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "18e7d726-a51e-493c-85b5-1b85005acd94",
       "task_ref": null,
       "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
       "action_context": {
@@ -22,7 +238,7 @@
         ],
         "issue": {
           "summary": "Title and actions layout",
-          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 53420c31-6887-4b6a-8f2f-0957c7650e07\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 18e7d726-a51e-493c-85b5-1b85005acd94\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
           "issueType": "Bug",
           "priority": "Low",
           "labels": [

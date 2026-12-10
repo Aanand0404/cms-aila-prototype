@@ -1,56 +1,73 @@
 @import "tailwindcss";
 
-/* AILA tokens (documents/aila-style-guide.md). Light is default; dark via [data-theme="dark"] on <html>. */
+/* AILA dev design tokens, copied exactly from abhay-airefined/AUFI (branch dev) src/app/globals.css.
+   This is the ONLY place colours are defined. Components use the Tailwind names in @theme below.
+   WCAG note: AILA --text-secondary #737E75 is 4.05:1 on #FBFAF7, so small muted text uses AILA #4A6853
+   (its success / reviewed ink, 6.18:1 on white); #737E75 is kept as --subtle for icons and large text.
+   AILA --warning #C29443 and --info #638FB1 are below 4.5:1 as text, so they are only used as status dots
+   beside a text label (--status-*). */
 :root {
-  --bg: #f4f6f2;
-  --surface: #ffffff;
-  --surface-2: #eef2ec;
-  --border: #dde3d9;
-  --tint: #e8f0e6;
-  --primary: #2d5a47;
-  --primary-hover: #234a3a;
-  --primary-fg: #ffffff;
-  --forest: #1a2e28;
-  --forest-2: #24403a;
-  --ink: #1f3a30;
-  --text: #3c4a44;
-  --muted: #5f6e66;
-  --focus: #396e50;
-  --danger: #b42318;
-  --danger-tint: #fdecea;
-  --warning: #8a5a00;
-  --warning-tint: #fbf1dc;
-  --info: #2f5f73;
-  --info-tint: #e3eef3;
-  --lilac: #5b4a75;
-  --lilac-tint: #efe8f6;
-  --shadow: 0 1px 2px rgba(26, 46, 40, 0.06), 0 4px 16px rgba(26, 46, 40, 0.05);
+  /* AILA light */
+  --bg: #FBFAF7;            /* --background */
+  --surface: #FFFFFF;       /* --card-background */
+  --surface-2: #F7F9F4;     /* --elevated-background */
+  --border: #E3E7E0;        /* --border-color */
+  --tint: #F0F4EC;          /* --hover-card */
+  --primary: #426650;       /* --accent-color */
+  --primary-hover: #34543F; /* --hover-accent */
+  --primary-fg: #FFFFFF;
+  --ink: #29362E;           /* --text-primary */
+  --text: #29362E;          /* --text-primary */
+  --muted: #4A6853;         /* --success-color, used as small secondary text (AA) */
+  --subtle: #737E75;        /* --text-secondary, icons and large text only */
+  --focus: #426650;
+  --danger: #B4493F;        /* --error-color */
+  --status-success: #6F9477;/* --stage-reviewed-dot */
+  --status-warning: #C29443;/* --warning-color */
+  --status-error: #B4493F;  /* --error-color */
+  --status-info: #638FB1;   /* --info-color */
+  /* AILA sidebar (same in both themes) */
+  --forest: #192E27;        /* --sidebar-bg */
+  --forest-2: #284136;      /* --sidebar-hover */
+  --sidebar-active: #304C3E;        /* --sidebar-selected */
+  --sidebar-active-border: #4B6958; /* --sidebar-selected-border */
+  --sidebar-text: #E6EFE8;  /* --sidebar-text */
+  --sidebar-muted: #B2C6B8; /* --sidebar-text-muted */
+  --sidebar-border: #365044;/* --sidebar-border */
+  --shadow: none;
 }
 
 [data-theme="dark"] {
-  --bg: #0f1814;
-  --surface: #16221d;
-  --surface-2: #1c2b25;
-  --border: #2c3d36;
-  --tint: #1f3429;
-  --primary: #3f7d61;
-  --primary-hover: #4a8b6d;
-  --primary-fg: #ffffff;
-  --forest: #0b1310;
-  --forest-2: #1a2e28;
-  --ink: #e6efe9;
-  --text: #c8d4cd;
-  --muted: #93a59b;
-  --focus: #7cc39b;
-  --danger: #f08a80;
-  --danger-tint: #3a1d1a;
-  --warning: #e7bd6a;
-  --warning-tint: #3a2f17;
-  --info: #8ec0d4;
-  --info-tint: #18303a;
-  --lilac: #c7b6e0;
-  --lilac-tint: #2c2438;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  /* AILA dark */
+  --bg: #121A16;
+  --surface: #1A2520;
+  --surface-2: #16201B;
+  --border: #2E3D35;
+  --tint: #22302A;
+  --primary: #6F9477;
+  --primary-hover: #8CAF87;
+  --primary-fg: #121A16;    /* white on #6F9477 is 3.4:1, AILA dark background passes */
+  --ink: #FFFFFF;
+  --text: #FFFFFF;
+  --muted: #B8B8C0;         /* --text-secondary (dark) */
+  --subtle: #B8B8C0;
+  --focus: #8CAF87;
+  --danger: #FF5252;
+  --status-success: #23AC38;
+  --status-warning: #FFB86C;
+  --status-error: #FF5252;
+  --status-info: #60A5FA;
+}
+
+/* Legacy names kept as aliases onto AILA tokens, so no extra colour can appear. */
+:root, [data-theme="dark"] {
+  --danger-tint: var(--surface-2);
+  --warning: var(--text);
+  --warning-tint: var(--surface-2);
+  --info: var(--text);
+  --info-tint: var(--surface-2);
+  --lilac: var(--text);
+  --lilac-tint: var(--surface-2);
 }
 
 @theme inline {
@@ -76,6 +93,11 @@
   --color-info-tint: var(--info-tint);
   --color-lilac: var(--lilac);
   --color-lilac-tint: var(--lilac-tint);
+  --color-subtle: var(--subtle);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --color-status-info: var(--status-info);
   --font-sans: var(--font-body), "Noto Sans", system-ui, sans-serif;
   --font-display: var(--font-heading), "Space Grotesk", system-ui, sans-serif;
   --radius-card: 12px;
@@ -93,13 +115,16 @@ body {
   font-size: 14px;
 }
 
-h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+@layer base { h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; } }
 
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 
-dialog::backdrop { background: rgba(15, 24, 20, 0.45); backdrop-filter: blur(2px); }
+dialog::backdrop { background: color-mix(in srgb, var(--forest) 45%, transparent); }
+/* Focus ring on the dark AILA sidebar and prototype bar */
+.on-dark :focus-visible { outline-color: var(--sidebar-text); }
+::placeholder { color: var(--muted); opacity: 1; }
 
 @keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
 .animate-slide-in { animation: slide-in 180ms ease-out; }
@@ -108,32 +133,29 @@ dialog::backdrop { background: rgba(15, 24, 20, 0.45); backdrop-filter: blur(2px
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
-/* ---- Option A aliases (additive; maps Option A class names onto the shared tokens above) ---- */
-:root {
-  --sidebar: var(--forest);
-  --sidebar-hover: var(--forest-2);
-  --sidebar-active: #2f5246;
-  --sidebar-text: #d7e3dc;
-}
-[data-theme="dark"] {
-  --sidebar-active: #24403a;
-  --sidebar-text: #c9d8cf;
-}
+/* ---- Option A aliases onto the AILA tokens above ---- */
+:root { --sidebar: var(--forest); --sidebar-hover: var(--forest-2); }
 @theme inline {
   --color-sidebar: var(--sidebar);
   --color-sidebar-hover: var(--sidebar-hover);
   --color-sidebar-active: var(--sidebar-active);
   --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-active-border: var(--sidebar-active-border);
   --color-heading: var(--ink);
   --color-on-primary: var(--primary-fg);
 }
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
-@keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+@keyframes pulse-soft { 50% { opacity: 0.55; } }
 .skeleton {
-  background: linear-gradient(90deg, var(--surface-2) 25%, var(--tint) 50%, var(--surface-2) 75%);
-  background-size: 800px 100%;
-  animation: shimmer 1.4s infinite linear;
+  background: var(--surface-2);
+  animation: pulse-soft 1.4s infinite ease-in-out;
   border-radius: 4px;
 }
 @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 .toast-in { animation: toast-in 180ms ease-out; }
+
+/* WCAG 1.4.11: form field edges need 3:1. AILA --text-secondary (#737E75) is 4.23:1 on white;
+   unlayered on purpose so it wins over border-line utilities. Dividers keep AILA --border-color. */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea { border-color: var(--subtle); }
