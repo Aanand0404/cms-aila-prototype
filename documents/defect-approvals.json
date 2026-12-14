@@ -1,12 +1,182 @@
 {
-  "awaiting_decision": 1,
+  "awaiting_decision": 5,
   "requests": [
     {
       "action": "file_defect",
       "target_resource": "jira",
       "risk_classification": "low",
       "requester_agent": "QA Engineer",
-      "mission_ref": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+      "mission_ref": "4e00f737-c55b-4791-8b2d-df41d2536417",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "cdd0b0e8467ee22073d37db90481af6f",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Design 2",
+          "Design 6"
+        ],
+        "evidence": [
+          "documents/screenshots/qa2-list-1440.png"
+        ],
+        "issue": {
+          "summary": "Change line reads in plain words",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Change line reads in plain words\n**Where.** /option-a/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show 'End date: as issued' or drop the label and say 'Was as issued, now +8 weeks'\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 4e00f737-c55b-4791-8b2d-df41d2536417\n- Requirements: Design 2, Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-list-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa2-list-1440.png"
+          ],
+          "requirements": [
+            "Design 2",
+            "Design 6"
+          ]
+        }
+      },
+      "dedupe_key": "cdd0b0e8467ee22073d37db90481af6f"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "4e00f737-c55b-4791-8b2d-df41d2536417",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "fdefa6bd8af12420d28a0c2cf9104a9f",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Design 6"
+        ],
+        "evidence": [
+          "documents/screenshots/qa2-empty-1440.png"
+        ],
+        "issue": {
+          "summary": "Empty list state shows the short empty message",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Empty list state shows the short empty message\n**Where.** /option-a/approvals/?state=empty\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Read the list-state value in page.tsx and show the empty message for 'empty'\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 4e00f737-c55b-4791-8b2d-df41d2536417\n- Requirements: Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-empty-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa2-empty-1440.png"
+          ],
+          "requirements": [
+            "Design 6"
+          ]
+        }
+      },
+      "dedupe_key": "fdefa6bd8af12420d28a0c2cf9104a9f"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "4e00f737-c55b-4791-8b2d-df41d2536417",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "587a756ac2688ea59324844f5e0ce287",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Design 6"
+        ],
+        "evidence": [
+          "documents/screenshots/qa2-empty-1440.png"
+        ],
+        "issue": {
+          "summary": "Loading and Error list states render",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Loading and Error list states render\n**Where.** /option-a/approvals/?state=loading\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Add skeleton rows and a short error with Retry, reusing kit States\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 4e00f737-c55b-4791-8b2d-df41d2536417\n- Requirements: Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-empty-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa2-empty-1440.png"
+          ],
+          "requirements": [
+            "Design 6"
+          ]
+        }
+      },
+      "dedupe_key": "587a756ac2688ea59324844f5e0ce287"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "4e00f737-c55b-4791-8b2d-df41d2536417",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "1e52dcebfff9a14597a1818e747644fd",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "Design 5"
+        ],
+        "evidence": [
+          "documents/screenshots/qa2-list-1440.png"
+        ],
+        "issue": {
+          "summary": "Badge matches the visible count",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Badge matches the visible count\n**Where.** /option-a/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Count only 'Waiting on you' items in the sidebar badge\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 4e00f737-c55b-4791-8b2d-df41d2536417\n- Requirements: Design 5\n\n**Evidence.**\n- documents/screenshots/qa2-list-1440.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa2-list-1440.png"
+          ],
+          "requirements": [
+            "Design 5"
+          ]
+        }
+      },
+      "dedupe_key": "1e52dcebfff9a14597a1818e747644fd"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "4e00f737-c55b-4791-8b2d-df41d2536417",
       "task_ref": null,
       "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
       "action_context": {
@@ -22,7 +192,7 @@
         ],
         "issue": {
           "summary": "Title and actions layout",
-          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 53420c31-6887-4b6a-8f2f-0957c7650e07\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 4e00f737-c55b-4791-8b2d-df41d2536417\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
           "issueType": "Bug",
           "priority": "Low",
           "labels": [
