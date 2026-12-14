@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "test": "node scripts/verify-export.mjs",
+    "test": "node scripts/verify-export.mjs && node scripts/verify-regressions.mjs",
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",

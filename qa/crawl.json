@@ -1,0 +1,565 @@
+{
+  "start": "/",
+  "pages": [
+    {
+      "url": "http://127.0.0.1:20000/",
+      "status": 200,
+      "title": "CMS redesign: three directions (sample data)",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 26
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/",
+      "status": 200,
+      "title": "Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/",
+      "status": 200,
+      "title": "Morning briefing \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 16
+    },
+    {
+      "url": "http://127.0.0.1:20000/foundation/",
+      "status": 200,
+      "title": "Shared foundation: tokens and components",
+      "console_errors": [],
+      "links": 2
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/approvals/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 15
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/compliance/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 18
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 28
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 20
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 26
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/variations/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/upload/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 11
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/notifications/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 11
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/users/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 11
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/login/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 2
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c6",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/approvals/?id=a2",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s2",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 29
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c3",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/approvals/?id=a1",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/approvals/?id=a5",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/approvals/?id=a3",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s6",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s3",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 29
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k4",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c2",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s13",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k12",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k5",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 26
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?filter=expiring",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 18
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/approvals/",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/students/",
+      "status": 200,
+      "title": "Students \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/companies/",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/contracts/",
+      "status": 200,
+      "title": "Contracts \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/upload/",
+      "status": 200,
+      "title": "Upload \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/students/?id=s2",
+      "status": 200,
+      "title": "Students \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/contracts/?id=k12",
+      "status": 200,
+      "title": "Contracts \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/companies/?id=c2",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/students/?id=s3",
+      "status": 200,
+      "title": "Students \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/companies/?id=c6",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/companies/?id=c3",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-2/students/?id=s6",
+      "status": 200,
+      "title": "Students \u00b7 Direction 2: Only the Change",
+      "console_errors": [],
+      "links": 7
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/approvals/?id=a2",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/approvals/?id=a1",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/approvals/?id=a5",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/approvals/?id=a3",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/approvals/?id=a4",
+      "status": 200,
+      "title": "Approvals \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/contracts/?id=k4",
+      "status": 200,
+      "title": "Contracts \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 5
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/contracts/?id=k12",
+      "status": 200,
+      "title": "Contracts \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/contracts/?id=k5",
+      "status": 200,
+      "title": "Contracts \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 4
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/students/?id=s2",
+      "status": 200,
+      "title": "Students \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/companies/?id=c3",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 8
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/companies/?id=c6",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 8
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/students/?id=s6",
+      "status": 200,
+      "title": "Students \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/students/?id=s3",
+      "status": 200,
+      "title": "Students \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/companies/?id=c2",
+      "status": 200,
+      "title": "Companies \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 8
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-3/students/?id=s13",
+      "status": 200,
+      "title": "Students \u00b7 Direction 3 \u00b7 CMS",
+      "console_errors": [],
+      "links": 6
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s1",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s4",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s5",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s7",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s8",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s9",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s10",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s11",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 28
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s12",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s14",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 29
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s15",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/students/?id=s16",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 29
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c1",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c4",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 20
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c5",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 21
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c7",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 20
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/companies/?id=c8",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 20
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k1",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/new/",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 12
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k2",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k3",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k6",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    },
+    {
+      "url": "http://127.0.0.1:20000/direction-1/contracts/?id=k7",
+      "status": 200,
+      "title": "Direction 1: Calm Inbox \u00b7 CMS",
+      "console_errors": [],
+      "links": 13
+    }
+  ]
+}

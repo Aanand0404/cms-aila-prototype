@@ -1,56 +1,84 @@
 @import "tailwindcss";
 
-/* AILA tokens (documents/aila-style-guide.md). Light is default; dark via [data-theme="dark"] on <html>. */
+/*
+ * AILA design tokens: the one shared foundation for all three CMS directions.
+ * Source: abhay-airefined/AUFI, branch dev, src/app/globals.css (read 14/12/2026), adjusted only where a
+ * value failed WCAG 2.2 AA contrast (muted, warning, info: darkened). Documented in documents/design-system.md.
+ * Light is the default; dark via [data-theme="dark"] on <html>.
+ */
 :root {
-  --bg: #f4f6f2;
-  --surface: #ffffff;
-  --surface-2: #eef2ec;
-  --border: #dde3d9;
-  --tint: #e8f0e6;
-  --primary: #2d5a47;
-  --primary-hover: #234a3a;
+  /* Surfaces */
+  --bg: #fbfaf7;            /* AUFI background */
+  --surface: #ffffff;       /* AUFI card */
+  --surface-2: #f7f9f4;     /* AUFI elevated */
+  --tint: #f0f4ec;          /* AUFI hover-card */
+  --border: #e3e7e0;        /* AUFI border */
+  /* Forest green */
+  --primary: #426650;       /* AUFI accent: the only solid button colour */
+  --primary-hover: #34543f; /* AUFI hover-accent */
   --primary-fg: #ffffff;
-  --forest: #1a2e28;
-  --forest-2: #24403a;
-  --ink: #1f3a30;
-  --text: #3c4a44;
-  --muted: #5f6e66;
-  --focus: #396e50;
-  --danger: #b42318;
-  --danger-tint: #fdecea;
-  --warning: #8a5a00;
-  --warning-tint: #fbf1dc;
-  --info: #2f5f73;
-  --info-tint: #e3eef3;
-  --lilac: #5b4a75;
-  --lilac-tint: #efe8f6;
-  --shadow: 0 1px 2px rgba(26, 46, 40, 0.06), 0 4px 16px rgba(26, 46, 40, 0.05);
+  --forest: #192e27;        /* AUFI sidebar */
+  --forest-2: #284136;      /* AUFI sidebar hover */
+  /* Text */
+  --ink: #29362e;           /* AUFI text-primary: headings */
+  --text: #3a463f;          /* body copy */
+  --muted: #5f6b63;         /* AUFI text-secondary #737e75 darkened to 5.3:1 */
+  --placeholder: #6b746d;
+  --focus: #426650;
+  /* Status (word plus dot, never colour alone) */
+  --success: #4a6853;
+  --success-tint: #edf1ec;
+  --danger: #b4493f;        /* AUFI error */
+  --danger-tint: #fbedeb;
+  --warning: #8a6326;       /* AUFI evidence fg, darkened to 4.9:1 */
+  --warning-dot: #c29443;   /* AUFI warning */
+  --warning-tint: #fff3df;
+  --info: #4a6e8a;          /* AUFI review fg, darkened to 4.7:1 */
+  --info-dot: #638fb1;      /* AUFI info */
+  --info-tint: #eaf1f7;
+  --lilac: #6e5592;         /* AUFI intake */
+  --lilac-dot: #8b7ab5;
+  --lilac-tint: #f0ebf7;
+  --neutral-dot: #9aa299;   /* AUFI placeholder */
+  /* Elevation */
+  --shadow: 0 2px 5px rgba(0, 0, 0, 0.04);                       /* AUFI card shadow */
+  --elev-raised: 0 8px 30px rgba(25, 46, 39, 0.10);             /* panels, dialogs, menus */
+  --scrim: rgba(25, 46, 39, 0.25);                               /* Ask AILA backdrop (forest at 25%) */
 }
 
 [data-theme="dark"] {
-  --bg: #0f1814;
-  --surface: #16221d;
-  --surface-2: #1c2b25;
-  --border: #2c3d36;
-  --tint: #1f3429;
-  --primary: #3f7d61;
-  --primary-hover: #4a8b6d;
-  --primary-fg: #ffffff;
-  --forest: #0b1310;
-  --forest-2: #1a2e28;
-  --ink: #e6efe9;
-  --text: #c8d4cd;
-  --muted: #93a59b;
-  --focus: #7cc39b;
-  --danger: #f08a80;
+  --bg: #121a16;
+  --surface: #1a2520;
+  --surface-2: #16201b;
+  --tint: #22302a;
+  --border: #2e3d35;
+  --primary: #8caf87;
+  --primary-hover: #a3c29e;
+  --primary-fg: #121a16;
+  --forest: #192e27;
+  --forest-2: #284136;
+  --ink: #f2f5f1;
+  --text: #d5ddd7;
+  --muted: #a9b4ac;
+  --placeholder: #8c968f;
+  --focus: #8caf87;
+  --success: #8caf87;
+  --success-tint: #26402c;
+  --danger: #ff6b63;
   --danger-tint: #3a1d1a;
-  --warning: #e7bd6a;
-  --warning-tint: #3a2f17;
-  --info: #8ec0d4;
-  --info-tint: #18303a;
-  --lilac: #c7b6e0;
-  --lilac-tint: #2c2438;
+  --warning: #ffb86c;
+  --warning-dot: #dbb373;
+  --warning-tint: #4a3b20;
+  --info: #8fbce0;
+  --info-dot: #87a9ba;
+  --info-tint: #233a4a;
+  --lilac: #c3b3d8;
+  --lilac-dot: #b4a3c9;
+  --lilac-tint: #3a3150;
+  --neutral-dot: #6c6c7a;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --elev-raised: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --scrim: rgba(0, 0, 0, 0.45);
 }
 
 @theme inline {
@@ -62,25 +90,61 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-fg: var(--primary-fg);
+  --color-on-primary: var(--primary-fg);
   --color-forest: var(--forest);
   --color-forest-2: var(--forest-2);
   --color-ink: var(--ink);
+  --color-heading: var(--ink);
   --color-body: var(--text);
   --color-muted: var(--muted);
+  --color-placeholder: var(--placeholder);
   --color-focus: var(--focus);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
   --color-danger: var(--danger);
   --color-danger-tint: var(--danger-tint);
   --color-warning: var(--warning);
+  --color-warning-dot: var(--warning-dot);
   --color-warning-tint: var(--warning-tint);
   --color-info: var(--info);
+  --color-info-dot: var(--info-dot);
   --color-info-tint: var(--info-tint);
   --color-lilac: var(--lilac);
+  --color-lilac-dot: var(--lilac-dot);
   --color-lilac-tint: var(--lilac-tint);
-  --font-sans: var(--font-body), "Noto Sans", system-ui, sans-serif;
-  --font-display: var(--font-heading), "Space Grotesk", system-ui, sans-serif;
-  --radius-card: 12px;
+  --color-neutral-dot: var(--neutral-dot);
+  --color-sidebar: var(--forest);
+  --color-sidebar-hover: var(--forest-2);
+
+  /* Type: AUFI pairs a Georgia display face with a Segoe UI body face. */
+  --font-sans: "Segoe UI", "Segoe UI Variable", system-ui, -apple-system, Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --text-meta: 12px;
+  --text-meta--line-height: 16px;
+  --text-copy: 14px;
+  --text-copy--line-height: 21px;
+  --text-lead: 16px;
+  --text-lead--line-height: 24px;
+  --text-h3: 18px;
+  --text-h3--line-height: 26px;
+  --text-h2: 22px;
+  --text-h2--line-height: 30px;
+  --text-h1: 30px;
+  --text-h1--line-height: 38px;
+  --text-display: 40px;
+  --text-display--line-height: 48px;
+
+  /* Shape and elevation */
   --radius-ctl: 6px;
+  --radius-card: 10px;
+  --radius-panel: 12px;
   --shadow-card: var(--shadow);
+  --shadow-raised: var(--elev-raised);
+
+  /* Layout widths */
+  --container-page: 1200px;
+  --container-read: 680px;
+  --container-panel: 490px;
 }
 
 html { color-scheme: light; }
@@ -91,43 +155,20 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 14px;
+  line-height: 21px;
 }
 
-h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
+h1, h2, h3, h4 { color: var(--ink); }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em; }
+h3, h4 { font-weight: 600; }
 
+::placeholder { color: var(--placeholder); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
 
 * { scrollbar-width: thin; scrollbar-color: var(--border) transparent; }
 
-dialog::backdrop { background: rgba(15, 24, 20, 0.45); backdrop-filter: blur(2px); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow); }
 
-@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
-.animate-slide-in { animation: slide-in 180ms ease-out; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-}
-
-/* ---- Option A aliases (additive; maps Option A class names onto the shared tokens above) ---- */
-:root {
-  --sidebar: var(--forest);
-  --sidebar-hover: var(--forest-2);
-  --sidebar-active: #2f5246;
-  --sidebar-text: #d7e3dc;
-}
-[data-theme="dark"] {
-  --sidebar-active: #24403a;
-  --sidebar-text: #c9d8cf;
-}
-@theme inline {
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-hover: var(--sidebar-hover);
-  --color-sidebar-active: var(--sidebar-active);
-  --color-sidebar-text: var(--sidebar-text);
-  --color-heading: var(--ink);
-  --color-on-primary: var(--primary-fg);
-}
-.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow); }
 @keyframes shimmer { 0% { background-position: -400px 0; } 100% { background-position: 400px 0; } }
 .skeleton {
   background: linear-gradient(90deg, var(--surface-2) 25%, var(--tint) 50%, var(--surface-2) 75%);
@@ -135,5 +176,15 @@ dialog::backdrop { background: rgba(15, 24, 20, 0.45); backdrop-filter: blur(2px
   animation: shimmer 1.4s infinite linear;
   border-radius: 4px;
 }
+
+/* Ask AILA panel motion (AUFI: translateX(30px) to 0, opacity 0.5 to 1). */
+@keyframes panel-in { from { transform: translateX(30px); opacity: 0.5; } to { transform: none; opacity: 1; } }
+.animate-panel-in { animation: panel-in 280ms cubic-bezier(0.32, 0.72, 0, 1); }
+@keyframes slide-in { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.animate-slide-in { animation: slide-in 180ms ease-out; }
 @keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 .toast-in { animation: toast-in 180ms ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

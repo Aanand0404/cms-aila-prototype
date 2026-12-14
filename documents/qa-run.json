@@ -1,41 +1,71 @@
 {
-  "run_id": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+  "run_id": "cfe79993-1044-4b22-b5d1-8bbc40130a45",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-09T10:59:27+00:00",
+  "generated_at": "2026-12-14T12:58:25+00:00",
   "status": "failed",
   "counts": {
-    "fail": 1,
-    "blocked": 4,
-    "pass": 20
+    "fail": 6,
+    "blocked": 5,
+    "pass": 29
   },
   "open_by_severity": {
-    "low": 3
+    "critical": 3,
+    "medium": 2,
+    "low": 5
   },
   "requirements_covered": [
+    "Approvals",
+    "Approve or return",
+    "Ask AILA behaviour unchanged",
+    "Calm uncluttered screens",
+    "Check expiring contracts",
     "Close via X",
     "Deep links and refresh",
+    "Direction 1 covers every CMS screen",
     "Done-when 1",
     "Done-when 2",
+    "Empty/loading/error states work",
+    "Every route loads with no 404s or console errors",
     "Existing page (not changed by mission)",
+    "Find and update a company record",
+    "Find and update a student",
     "Focus trapped and returned to button",
+    "Landing compares three directions",
+    "Loading states work",
     "Option A pages",
     "Phone nice to have",
+    "Phone should not break",
     "Record context",
     "Resets on role change",
     "Root index.html",
+    "SAT never reaches Users",
+    "Sample data clarity",
     "Slide-over opens from right",
     "Trigger selector",
-    "Works on every page"
+    "WCAG 2.2 AA",
+    "Works on every page",
+    "keyboard",
+    "list",
+    "no 404s",
+    "one primary action",
+    "record",
+    "upload"
   ],
   "requirements_failed": [
-    "Existing page (not changed by mission)"
+    "Calm uncluttered screens",
+    "Check expiring contracts",
+    "Existing page (not changed by mission)",
+    "Find and update a company record",
+    "Phone should not break",
+    "Sample data clarity",
+    "one primary action"
   ],
   "testers": [
     "Check the screens and states",
     "QA, redeploy preview, package zip and open the pull request"
   ],
-  "checks": 26,
+  "checks": 43,
   "evidence": [
     "None",
     "documents/screenshots/ask-aila-admin-qa-1440.png",
@@ -50,6 +80,10 @@
     "documents/screenshots/final-ask-aila-student-record-1440.png",
     "documents/screenshots/final-index-1440.png",
     "documents/screenshots/index-1440.png",
+    "documents/screenshots/qa5-d1-after-escape-375.png",
+    "documents/screenshots/qa5-d1-home-375.png",
+    "documents/screenshots/qa5-d3-company-crash-1440.png",
+    "documents/screenshots/qa5-landing-1440.png",
     "documents/screenshots/record-phone-375.png"
   ],
   "report": "documents/qa-report.csv"
