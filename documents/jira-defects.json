@@ -119,6 +119,26 @@
       "requirements": [
         "Sample data clarity"
       ]
+    },
+    {
+      "summary": "Home lists only a few items",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Home lists only a few items\n**Where.** /direction-1/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show top 5 with See all 14\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: cfe79993-1044-4b22-b5d1-8bbc40130a45\n- Requirements: Calm home\n\n**Evidence.**\n- documents/screenshots/final-d1-home-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/final-d1-home-1440.png"
+      ],
+      "requirements": [
+        "Calm home"
+      ]
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Defects
 
-6 defect(s) grouped from the failing checks. Root causes are labelled **confirmed** or **hypothesis**; a hypothesis has not been established from the evidence.
+7 defect(s) grouped from the failing checks. Root causes are labelled **confirmed** or **hypothesis**; a hypothesis has not been established from the evidence.
 
 ## D-001 · Critical · Open a company record
 
@@ -49,3 +49,11 @@
 - Requirements: Sample data clarity
 - Root cause (hypothesis): Not established. A tester suggested: Pin the sample date once in the Sample data menu or use the live date
 - Evidence: documents/screenshots/qa5-d1-home-375.png
+
+## D-007 · Low · Home lists only a few items
+
+- Occurrences: 1 (unlabelled)
+- Pages: /direction-1/
+- Requirements: Calm home
+- Root cause (hypothesis): Not established. A tester suggested: Show top 5 with See all 14
+- Evidence: documents/screenshots/final-d1-home-1440.png

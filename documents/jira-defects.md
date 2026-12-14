@@ -1,6 +1,6 @@
 # Jira defects, awaiting triage
 
-6 prepared, 3 at Medium severity or above.
+7 prepared, 3 at Medium severity or above.
 
 **Nothing here has been filed.** These were produced by automated checks and have not been seen by a person. Keep, edit or drop each one, then raise the ones that are real. Filing straight from automated output puts unverified findings on the board and costs the team's trust in the system.
 
@@ -149,4 +149,29 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 
 **Evidence.**
 - documents/screenshots/qa5-d1-home-375.png
+```
+
+## 7. [Low] Home lists only a few items  _(low severity: may not need its own ticket)_
+
+Root cause is **hypothesis**. Confirm it before acting.
+
+```
+Found by automated testing. **This has not been triaged by a person.**
+
+**What failed.** Home lists only a few items
+**Where.** /direction-1/
+**How often.** 1 check(s): unlabelled
+
+**Root cause (hypothesis).** Not established. A tester suggested: Show top 5 with See all 14
+
+This cause is a hypothesis, not a finding. Confirm it before acting on it.
+
+**What was tested.**
+- Build: not recorded
+- Environment: not recorded
+- Run: cfe79993-1044-4b22-b5d1-8bbc40130a45
+- Requirements: Calm home
+
+**Evidence.**
+- documents/screenshots/final-d1-home-1440.png
 ```
