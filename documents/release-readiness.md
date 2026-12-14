@@ -10,8 +10,8 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 |---|---|
 | Build | not recorded |
 | Environment | not recorded |
-| Checks recorded | 42 |
-| Passed / failed / blocked | 32 / 5 / 4 |
+| Checks recorded | 52 |
+| Passed / failed / blocked | 42 / 5 / 4 |
 
 ## Open failures
 
@@ -36,7 +36,7 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 
 |  |  |
 |---|---|
-| Covered | Close via X, Deep links and refresh, Design 1, Design 2, Design 3, Design 4, Design 5, Design 6, Devices: phone nice to have, Done-when 1, Done-when 2, Existing page (not changed by mission), Focus trapped and returned to button, Must not change other screens, Option A pages, Phone nice to have, Record context, Resets on role change, Role permissions, Root index.html, Slide-over opens from right, Trigger selector, WCAG 1.4.3, WCAG 2.4.3, WCAG 2.4.7, Works on every page, permissions |
+| Covered | Close via X, Deep links and refresh, Design 1, Design 2, Design 3, Design 4, Design 5, Design 6, Devices: phone nice to have, Done-when 1, Done-when 2, Existing page (not changed by mission), Focus return, Focus trapped and returned to button, Must not change other screens, New tests, No sideways scroll, Option A pages, Phone nice to have, Plain wording, Record context, Resets on role change, Role permissions, Root index.html, Short empty state, Side panel, Slide-over opens from right, Static export, Trigger selector, Two-line rows, WCAG 1.4.3, WCAG 2.2 AA, WCAG 2.4.3, WCAG 2.4.7, Works on every page, permissions |
 | Failed | Design 2, Design 5, Design 6, Existing page (not changed by mission) |
 | Not tested | none |
 

@@ -2,12 +2,12 @@
   "run_id": "4e00f737-c55b-4791-8b2d-df41d2536417",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-14T07:16:21+00:00",
+  "generated_at": "2026-12-14T07:20:04+00:00",
   "status": "failed",
   "counts": {
     "fail": 5,
     "blocked": 4,
-    "pass": 32
+    "pass": 42
   },
   "open_by_severity": {
     "low": 7
@@ -25,17 +25,26 @@
     "Done-when 1",
     "Done-when 2",
     "Existing page (not changed by mission)",
+    "Focus return",
     "Focus trapped and returned to button",
     "Must not change other screens",
+    "New tests",
+    "No sideways scroll",
     "Option A pages",
     "Phone nice to have",
+    "Plain wording",
     "Record context",
     "Resets on role change",
     "Role permissions",
     "Root index.html",
+    "Short empty state",
+    "Side panel",
     "Slide-over opens from right",
+    "Static export",
     "Trigger selector",
+    "Two-line rows",
     "WCAG 1.4.3",
+    "WCAG 2.2 AA",
     "WCAG 2.4.3",
     "WCAG 2.4.7",
     "Works on every page",
@@ -49,11 +58,14 @@
   ],
   "testers": [
     "Check the screens and states",
-    "QA, redeploy preview, package zip and open the pull request"
+    "QA, redeploy preview, package zip and open the pull request",
+    "QA, screenshots and pull request"
   ],
-  "checks": 42,
+  "checks": 52,
   "evidence": [
     "None",
+    "documents/screenshots/approvals-after-1440.png",
+    "documents/screenshots/approvals-after-panel-1440.png",
     "documents/screenshots/ask-aila-admin-qa-1440.png",
     "documents/screenshots/ask-aila-record-qa-1440.png",
     "documents/screenshots/ask-aila-sat-1440.png",
