@@ -4,6 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { companies } from "@/kit/data/sample";
 import { AGREEMENTS, MEMBERSHIPS, companyFacts } from "@/kit/data/cms";
 import { Button, ButtonLink } from "@/kit/ui/Button";
+import { MoreMenu } from "@/kit/ui/MoreMenu";
+import { Upload } from "lucide-react";
 import { SelectField, TextArea, TextField } from "@/kit/ui/Field";
 import { useToast } from "@/kit/ui/Toast";
 import { NewContractFrame, Section } from "../NewContractFrame";
@@ -27,23 +29,23 @@ export default function FrameworkForm() {
     router.push(`${A}/contracts?tab=frameworks`);
   };
   return (
-    <NewContractFrame title="Framework Placement Agreement" subtitle="Between the university and an organisation." crumb="Framework Agreement"
-      secondary={<ButtonLink variant="secondary" href={`${A}/bulk-upload?type=framework`}>Bulk upload</ButtonLink>}
+    <NewContractFrame title="Framework Placement Agreement" crumb="Framework Agreement"
+      secondary={<MoreMenu items={[{ label: "Bulk Upload", icon: Upload, href: `${A}/bulk-upload?type=framework` }]} />}
       footer={<><ButtonLink variant="secondary" href={`${A}/contracts/new`}>Cancel</ButtonLink><Button onClick={submit}>Create draft</Button></>}>
-      <Section title="Company">
-        <TextField id="fw-legal" label="Incorporated / legal name" required maxLength={160} value={v.legal} onChange={set("legal")} error={err("legal", "Enter the organisation's legal name.")} />
-        <TextField id="fw-country" label="Country of registration" required maxLength={80} value={v.country} onChange={set("country")} error={err("country", "Enter the country of registration.")} />
+      <Section title="Organisation">
+        <TextField id="fw-legal" label="Legal name" required maxLength={160} value={v.legal} onChange={set("legal")} error={err("legal", "Required.")} />
+        <TextField id="fw-country" label="Country of registration" required maxLength={80} value={v.country} onChange={set("country")} error={err("country", "Required.")} />
         <TextField id="fw-number" label="Company number" inputMode="numeric" maxLength={12} value={v.number} onChange={set("number")} error={tried && v.number && !/^\d+$/.test(v.number) ? "Use digits only." : undefined} />
         <div className="sm:col-span-2"><TextArea id="fw-office" label="Registered office" rows={2} maxLength={300} value={v.office} onChange={set("office")} /></div>
       </Section>
       <Section title="Membership">
         <SelectField id="fw-agreement" label="Agreement" options={AGREEMENTS} value={v.agreement} onChange={set("agreement")} />
-        <SelectField id="fw-tier" label="Membership" options={MEMBERSHIPS} value={v.tier} onChange={set("tier")} />
+        <SelectField id="fw-tier" label="Membership tier" options={MEMBERSHIPS} value={v.tier} onChange={set("tier")} />
       </Section>
-      <Section title="Signing authority (organisation)">
-        <TextField id="fw-sig" label="Authorised signatory" required maxLength={120} value={v.signatory} onChange={set("signatory")} error={err("signatory", "Enter who signs for the organisation.")} />
+      <Section title="Signing">
+        <TextField id="fw-sig" label="Authorised signatory" required maxLength={120} value={v.signatory} onChange={set("signatory")} error={err("signatory", "Required.")} />
         <TextField id="fw-des" label="Designation" maxLength={120} value={v.designation} onChange={set("designation")} />
-        <TextField id="fw-email" label="Signatory email" type="email" required maxLength={160} value={v.email} onChange={set("email")} error={tried && emailBad ? "Enter a valid email address." : undefined} />
+        <TextField id="fw-email" label="Signatory email" type="email" required maxLength={160} value={v.email} onChange={set("email")} error={tried && emailBad ? "Invalid email." : undefined} />
         <div className="grid grid-cols-[96px_1fr] gap-3"><TextField id="fw-code" label="Code" maxLength={5} value={v.code} onChange={set("code")} /><TextField id="fw-phone" label="Contact number" inputMode="tel" maxLength={20} value={v.phone} onChange={set("phone")} /></div>
       </Section>
     </NewContractFrame>

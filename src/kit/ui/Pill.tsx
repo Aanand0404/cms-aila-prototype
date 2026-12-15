@@ -1,3 +1,5 @@
+import { Status } from "./Status";
+
 export type Tone = "green" | "amber" | "red" | "blue" | "lilac" | "grey";
 
 const tones: Record<Tone, string> = {
@@ -18,13 +20,7 @@ export function Pill({ tone = "grey", children }: { tone?: Tone; children: React
   );
 }
 
-const statusTones: Record<string, Tone> = {
-  Active: "green", Signed: "green", Approved: "green", Valid: "green", Compliant: "green", "Agreement issued": "green", Completed: "grey",
-  Draft: "grey", Issued: "blue", "Pending signatures": "amber", Pending: "amber", Requested: "amber", Expiring: "amber", "Awaiting review": "amber",
-  Returned: "red", Rejected: "red", Expired: "red", Missing: "red", Withdrawn: "grey", Overdue: "red", Suspended: "red", Invited: "blue",
-  Platinum: "lilac", Silver: "blue", Bronze: "amber",
-};
-
+/** Kept for existing callers: renders the shared word-plus-dot Status. Pill is for tags (e.g. tier). */
 export function StatusPill({ status }: { status: string }) {
-  return <Pill tone={statusTones[status] ?? "grey"}>{status}</Pill>;
+  return <Status status={status} />;
 }

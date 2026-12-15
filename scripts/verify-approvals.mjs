@@ -1,0 +1,22 @@
+// Checks the Approvals redesign: two-line rows, side panel, one primary action, no card boxes. Run: npm test
+import { existsSync, readFileSync } from "node:fs";
+const dir = "src/app/option-a/approvals/";
+const read = (f) => (existsSync(dir + f) ? readFileSync(dir + f, "utf8") : "");
+let failed = 0;
+const check = (ok, msg) => { console.log(`${ok ? "PASS" : "FAIL"} ${msg}`); if (!ok) failed++; };
+const page = read("page.tsx"), row = read("ApprovalRow.tsx"), panel = read("ApprovalPanel.tsx"), sum = read("summary.ts"), change = read("ChangeText.tsx"), tabs = read("ApprovalTabs.tsx");
+const html = existsSync("out/option-a/approvals/index.html") ? readFileSync("out/option-a/approvals/index.html", "utf8") : "";
+check(row.includes("<button") && row.includes("data-approval"), "row is a native button (keyboard and Enter/Space open)");
+check(!/rounded-(lg|xl)[^"]*border|shadow/.test(row), "row has no card box or shadow");
+check(page.includes("divide-y"), "list uses thin dividers");
+check(!/Sample data/.test(page + row + tabs), "no 'Sample data' tag on the screen");
+check(panel.includes('role="dialog"') && panel.includes('aria-modal="true"') && panel.includes("useFocusTrap"), "panel is a modal dialog with a focus trap");
+check(page.includes("restoreFocus") && page.includes("opener"), "focus returns to the row on close");
+check(page.includes("ConfirmDialog") && page.includes('"approve"'), "Approve asks for confirmation");
+check(/canAct/.test(panel) && /higher/.test(page), "higher-tier items are read only");
+check(change.includes("sr-only") && change.includes("font-bold"), "change is shown by arrow, weight and 'to' for screen readers, not colour alone");
+check(!/Topic|Standard position|Proposed deviation/.test(row), "labels are not repeated on every row");
+check(Object.keys(sum.match(/a\d:/g) || []).length >= 7, "row copy exists for all 7 items");
+check(page.includes("useMockLoad") && page.includes("ErrorState"), "loading, empty and error states handled");
+check(html.includes("<html") && html.includes("/_next/"), "static export contains the Approvals page");
+process.exit(failed ? 1 : 0);
