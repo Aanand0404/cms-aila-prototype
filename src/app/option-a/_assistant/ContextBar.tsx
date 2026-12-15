@@ -39,12 +39,12 @@ export function ContextBar({ ctx, scope, onScope, counts }: Props) {
     <div className="flex items-center gap-3 border-b border-line bg-surface-2 px-6 py-3">
       <Icon size={17} className="shrink-0 text-muted" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">{label}</p>
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-muted">{label}</p>
         <p className="truncate text-[13px] text-heading" title={value}>{value}</p>
-        {onRecord && ctx.ref && <p className="truncate text-[11px] text-muted">{ctx.ref}</p>}
+        {onRecord && ctx.ref && <p className="truncate text-[12px] text-muted">{ctx.ref}</p>}
       </div>
       <label className="relative shrink-0">
-        <span className="sr-only">What Ask AILA should look at</span>
+        <span className="sr-only">Context</span>
         <select value={scope} onChange={(e) => onScope(e.target.value as Scope)}
           className="h-8 cursor-pointer appearance-none rounded-md border border-line bg-surface pl-2.5 pr-8 text-[12px] text-heading hover:border-primary">
           {ctx.kind === "record" && <option value="record">This {ctx.type.toLowerCase()}</option>}

@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import type { NextConfig } from "next";
 
 // Host-agnostic export. BASE_PATH is empty by default (site root: Netlify, Vercel, any static server,
@@ -12,8 +11,7 @@ const nextConfig: NextConfig = {
   assetPrefix: basePath || undefined,
   trailingSlash: true,
   images: { unoptimized: true },
-  // Option B links only show when its folder is present in the project.
-  env: { NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_SHOW_OPTION_B: existsSync("src/app/option-b") ? "1" : "0" },
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
 };
 
 export default nextConfig;

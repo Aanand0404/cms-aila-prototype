@@ -14,10 +14,10 @@ export function PromptList({ prompts, onPick }: { prompts: Prompt[]; onPick: (te
         {prompts.map(({ text, icon: Icon }) => (
           <li key={text}>
             <button type="button" onClick={() => onPick(text)}
-              className="flex min-h-[46px] w-full items-center gap-3 rounded-md border border-line bg-surface px-4 text-left text-[13px] text-heading hover:border-primary hover:bg-tint">
-              <Icon size={16} className="shrink-0 text-muted" aria-hidden />
+              className="flex min-h-[46px] w-full items-center gap-3 rounded-md border border-line bg-surface px-4 text-left text-[13px] text-heading hover:bg-tint">
+              <Icon size={16} className="shrink-0 text-subtle" aria-hidden />
               <span className="flex-1">{text}</span>
-              <ChevronRight size={15} className="shrink-0 text-muted" aria-hidden />
+              <ChevronRight size={15} className="shrink-0 text-subtle" aria-hidden />
             </button>
           </li>
         ))}
@@ -66,7 +66,7 @@ export function MessageList({ messages, typing, onNavigate }: { messages: Messag
             <Avatar />
             <div className="max-w-[85%] rounded-lg border border-line bg-surface px-3.5 py-2.5 text-[13px] text-body">
               <p className="mb-1.5 flex items-center gap-2 text-xs font-semibold text-heading">
-                AILA <span className="rounded bg-warning-tint px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-warning">Sample reply</span>
+                AILA <span className="font-normal text-muted">Sample reply</span>
               </p>
               <p className="leading-relaxed">{m.text}</p>
               {m.link && (

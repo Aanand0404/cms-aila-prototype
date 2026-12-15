@@ -2,8 +2,203 @@
   "triaged": false,
   "issues": [
     {
+      "summary": "Open a company record",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Open a company record\n**Where.** /direction-3/companies/?id=c2 (also c3 c6)\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Cause: useStore selector in src/d3/records/companies/CompanyRecord.tsx line 20 returns a new array from .filter() each render, so the store loops. Select the stable s.contracts then filter with useMem\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Find and update a company record\n\n**Evidence.**\n- documents/screenshots/qa5-d3-company-crash-1440.png",
+      "issueType": "Bug",
+      "priority": "Highest",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Critical",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa5-d3-company-crash-1440.png"
+      ],
+      "requirements": [
+        "Find and update a company record"
+      ]
+    },
+    {
+      "summary": "Open a contract record",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Open a contract record\n**Where.** /direction-3/contracts/?id=k4 (also k5 k12)\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Same cause: ContractRecord.tsx lines 16 and 17 and ContractsScreen.tsx line 39 use selectors that build new arrays. Fix the same way\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Check expiring contracts\n\n**Evidence.**\n- documents/screenshots/qa5-d3-company-crash-1440.png",
+      "issueType": "Bug",
+      "priority": "Highest",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Critical",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa5-d3-company-crash-1440.png"
+      ],
+      "requirements": [
+        "Check expiring contracts"
+      ]
+    },
+    {
+      "summary": "Open at 375px",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Open at 375px\n**Where.** /direction-3/companies/?id=c2\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Fixed by the same selector fix\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Phone should not break",
+      "issueType": "Bug",
+      "priority": "Highest",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Critical",
+      "root_cause_status": "hypothesis",
+      "evidence": [],
+      "requirements": [
+        "Phone should not break"
+      ]
+    },
+    {
+      "summary": "Rows readable",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Rows readable\n**Where.** /direction-3/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Wrap titles and move status below\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Phone secondary\n\n**Evidence.**\n- documents/screenshots/ux-d3-approvals-375.png",
+      "issueType": "Bug",
+      "priority": "Medium",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Medium",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d3-approvals-375.png"
+      ],
+      "requirements": [
+        "Phone secondary"
+      ]
+    },
+    {
+      "summary": "SAT view",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** SAT view\n**Where.** /direction-1/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Exclude items submitted by the viewer from their queue\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Admins and SATs can approve\n\n**Evidence.**\n- documents/screenshots/ux-d1-sat-approvals-1440.png",
+      "issueType": "Bug",
+      "priority": "Medium",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Medium",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-sat-approvals-1440.png"
+      ],
+      "requirements": [
+        "Admins and SATs can approve"
+      ]
+    },
+    {
+      "summary": "List-state buttons (Loading, Empty, Error) change nothing",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** List-state buttons (Loading, Empty, Error) change nothing\n**Where.** Dashboard, Contracts, Approvals, Students\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Connect the buttons to the lists or remove them\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647",
+      "issueType": "Bug",
+      "priority": "Medium",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": true,
+      "severity": "Medium",
+      "root_cause_status": "hypothesis",
+      "evidence": [],
+      "requirements": []
+    },
+    {
+      "summary": "Change line reads in plain words",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Change line reads in plain words\n**Where.** /option-a/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show 'End date: as issued' or drop the label and say 'Was as issued, now +8 weeks'\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Design 2, Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-list-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa2-list-1440.png"
+      ],
+      "requirements": [
+        "Design 2",
+        "Design 6"
+      ]
+    },
+    {
+      "summary": "Empty list state shows the short empty message",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Empty list state shows the short empty message\n**Where.** /option-a/approvals/?state=empty\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Read the list-state value in page.tsx and show the empty message for 'empty'\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-empty-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa2-empty-1440.png"
+      ],
+      "requirements": [
+        "Design 6"
+      ]
+    },
+    {
+      "summary": "Loading and Error list states render",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Loading and Error list states render\n**Where.** /option-a/approvals/?state=loading\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Add skeleton rows and a short error with Retry, reusing kit States\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Design 6\n\n**Evidence.**\n- documents/screenshots/qa2-empty-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa2-empty-1440.png"
+      ],
+      "requirements": [
+        "Design 6"
+      ]
+    },
+    {
+      "summary": "Badge matches the visible count",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Badge matches the visible count\n**Where.** /option-a/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Count only 'Waiting on you' items in the sidebar badge\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Design 5\n\n**Evidence.**\n- documents/screenshots/qa2-list-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa2-list-1440.png"
+      ],
+      "requirements": [
+        "Design 5"
+      ]
+    },
+    {
       "summary": "Title and actions layout",
-      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 53420c31-6887-4b6a-8f2f-0957c7650e07\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
       "issueType": "Bug",
       "priority": "Low",
       "labels": [
@@ -19,6 +214,201 @@
       ],
       "requirements": [
         "Existing page (not changed by mission)"
+      ]
+    },
+    {
+      "summary": "Loading skeleton",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Loading skeleton\n**Where.** /direction-1/?state=loading\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Hide the count while loading\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Empty/loading/error states work\n\n**Evidence.**\n- documents/screenshots/ux-d1-home-loading-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-home-loading-1440.png"
+      ],
+      "requirements": [
+        "Empty/loading/error states work"
+      ]
+    },
+    {
+      "summary": "Error state",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Error state\n**Where.** /direction-1/approvals/?state=error\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Hide counts in the error state\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Empty/loading/error states work\n\n**Evidence.**\n- documents/screenshots/ux-d1-approvals-error-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-approvals-error-1440.png"
+      ],
+      "requirements": [
+        "Empty/loading/error states work"
+      ]
+    },
+    {
+      "summary": "Empty state",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Empty state\n**Where.** /direction-1/contracts/?state=empty\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Hide the total when empty\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Empty/loading/error states work\n\n**Evidence.**\n- documents/screenshots/ux-d1-contracts-empty-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-contracts-empty-1440.png"
+      ],
+      "requirements": [
+        "Empty/loading/error states work"
+      ]
+    },
+    {
+      "summary": "Search placeholder fits",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Search placeholder fits\n**Where.** /direction-2/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Shorten placeholder or widen the box\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n\n**Evidence.**\n- documents/screenshots/ux-d2-home-error-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d2-home-error-1440.png"
+      ],
+      "requirements": []
+    },
+    {
+      "summary": "Student field and truncation",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Student field and truncation\n**Where.** /direction-3/contracts/?id=k12\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show a dash for no student and allow wrapping\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n\n**Evidence.**\n- documents/screenshots/ux-d3-k12-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d3-k12-1440.png"
+      ],
+      "requirements": []
+    },
+    {
+      "summary": "Menu closes after choice",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Menu closes after choice\n**Where.** /direction-1/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Close the menu on role choice\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n\n**Evidence.**\n- documents/screenshots/ux-d1-sat-approvals-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-sat-approvals-1440.png"
+      ],
+      "requirements": []
+    },
+    {
+      "summary": "Compare with user mockup",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Compare with user mockup\n**Where.** /direction-1/approvals/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Decide whether to adopt the mockup row layout\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Design system: AILA dev\n\n**Evidence.**\n- documents/screenshots/ux-d1-nav-collapsed-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/ux-d1-nav-collapsed-1440.png"
+      ],
+      "requirements": [
+        "Design system: AILA dev"
+      ]
+    },
+    {
+      "summary": "Count items on Needs you today",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Count items on Needs you today\n**Where.** /direction-1/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show top 5 with a \"See all 14\" link\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Calm uncluttered screens, one primary action\n\n**Evidence.**\n- documents/screenshots/qa5-d1-after-escape-375.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa5-d1-after-escape-375.png"
+      ],
+      "requirements": [
+        "Calm uncluttered screens",
+        "one primary action"
+      ]
+    },
+    {
+      "summary": "Read the greeting date",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Read the greeting date\n**Where.** /direction-1/ home\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Pin the sample date once in the Sample data menu or use the live date\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Sample data clarity\n\n**Evidence.**\n- documents/screenshots/qa5-d1-home-375.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/qa5-d1-home-375.png"
+      ],
+      "requirements": [
+        "Sample data clarity"
+      ]
+    },
+    {
+      "summary": "Home lists only a few items",
+      "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Home lists only a few items\n**Where.** /direction-1/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Show top 5 with See all 14\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 8d078441-b658-4831-a331-23b1acfa8647\n- Requirements: Calm home\n\n**Evidence.**\n- documents/screenshots/final-d1-home-1440.png",
+      "issueType": "Bug",
+      "priority": "Low",
+      "labels": [
+        "agent-raised",
+        "qa-automation"
+      ],
+      "triaged": false,
+      "ticket_worthy": false,
+      "severity": "Low",
+      "root_cause_status": "hypothesis",
+      "evidence": [
+        "documents/screenshots/final-d1-home-1440.png"
+      ],
+      "requirements": [
+        "Calm home"
       ]
     }
   ]

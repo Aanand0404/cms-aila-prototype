@@ -32,13 +32,12 @@ export function AddCompanyDialog({ open, onClose, onAdd }: { open: boolean; onCl
   return (
     <Dialog open={open} onClose={onClose} title="Add company" wide
       footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button onClick={submit}>Add company</Button></>}>
-      <p className="text-[13px] text-muted mb-4">A trading name or legal name is required. Everything else can be added later.</p>
       <div className="grid sm:grid-cols-2 gap-4">
-        <TextField id="co-name" label="Trading name" hint="Fixed once the company is created." value={v.name ?? ""} onChange={set("name")} maxLength={120} error={tried && nameMissing ? "Enter a trading name or a legal name." : undefined} />
-        <SelectField id="co-tier" label="Friends of UCL CS membership" options={MEMBERSHIPS} value={v.tier} onChange={set("tier")} />
+        <TextField id="co-name" label="Trading name" value={v.name ?? ""} onChange={set("name")} maxLength={120} error={tried && nameMissing ? "Enter a trading or legal name." : undefined} />
+        <SelectField id="co-tier" label="Membership tier" options={MEMBERSHIPS} value={v.tier} onChange={set("tier")} />
         {FIELDS.map(([k, label, hint]) => (
           <TextField key={k} id={`co-${k}`} label={label} hint={hint} value={v[k] ?? ""} onChange={set(k)} maxLength={160} inputMode={k === "number" || k === "phone" ? "numeric" : undefined}
-            type={k === "email" ? "email" : "text"} error={tried && ((k === "number" && numberBad) ? "Use digits only." : (k === "email" && emailBad) ? "Enter a valid email address." : undefined) || undefined} />
+            type={k === "email" ? "email" : "text"} error={tried && ((k === "number" && numberBad) ? "Use digits only." : (k === "email" && emailBad) ? "Invalid email." : undefined) || undefined} />
         ))}
       </div>
     </Dialog>

@@ -1,0 +1,58 @@
+/*
+ * AILA dev typography: the shared type tokens for every CMS direction.
+ *
+ * Source: AILA dev's own deployed stylesheets (https://ailadev-uk.airefined.net, 11 CSS chunks,
+ * read 15/12/2026), resolved in Chromium with getComputedStyle on AILA's workspace markup
+ * (.aila-ws > .app-shell). Repo equivalent: abhay-airefined/AUFI, branch dev, src/styles/aila.
+ * Findings: documents/font-findings.md.
+ *
+ * Loading: exactly as AILA's workspace does. The workspace root sets
+ *   --ui-font: "Geist Variable", "Segoe UI", system-ui, sans-serif
+ * and AILA ships no @font-face for "Geist Variable" (its only web font, geistSans, is used by the
+ * page body outside the workspace). So the workspace renders a locally installed face: Segoe UI on
+ * Windows, the system UI face elsewhere. No web font download means no font swap and no layout shift,
+ * and nothing extra for the static export to serve.
+ *
+ * Weights are AILA's variable-axis values (520, 610, 630). On static Segoe UI the browser maps them
+ * the same way it does on AILA dev, so the rendering is identical.
+ */
+@theme {
+  /* Family: AILA workspace --ui-font. Headings use the same face (AILA has no serif display face). */
+  --font-sans: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Geist Variable", "Segoe UI", system-ui, sans-serif;
+
+  /* Weights: AILA nav, labels and tab text use 520 as their medium weight. */
+  --font-weight-medium: 520;
+
+  /* Sizes and line heights (AILA selector in brackets). */
+  --text-meta: 12px;                    /* .resume-main p, .toast, td: 12px/1.55 */
+  --text-meta--line-height: 18.6px;
+  --text-copy: 14px;                    /* workspace root: 14px/1.55 */
+  --text-copy--line-height: 21.7px;
+  --text-lead: 16px;                    /* 16px/1.5 tier */
+  --text-lead--line-height: 24px;
+  --text-h3: 18px;                      /* 600 18px/1.4 tier */
+  --text-h3--line-height: 25.2px;
+  --text-h2: 22px;                      /* .tp-detail-heading h3: 610 22px/1.2 */
+  --text-h2--line-height: 26.4px;
+  --text-h1: 28px;                      /* .topbar-location h1: 630 28px/1.18, -0.035em */
+  --text-h1--line-height: 33.04px;
+  --text-display: 36px;                 /* .val-working-panel>strong: 580 36px/1.15, -0.04em */
+  --text-display--line-height: 41.4px;
+}
+
+/* Base layer, so explicit utilities on an element (font-semibold, tracking-tight) still win. */
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 400;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-display); }
+  h1 { font-weight: 630; letter-spacing: -0.035em; }
+  h2 { font-weight: 610; }
+  h3, h4 { font-weight: 600; }
+  .text-display { font-weight: 580; letter-spacing: -0.04em; }
+}

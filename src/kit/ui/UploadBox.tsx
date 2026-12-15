@@ -10,6 +10,8 @@ type Props = {
   label?: string;
   compact?: boolean;
   onComplete?: (okCount: number, failCount: number) => void;
+  /** Files used by "Try with sample files"; defaults to compliance PDFs. */
+  samples?: { name: string; size: number }[];
 };
 
 const fmt = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
@@ -18,7 +20,7 @@ const fmt = (b: number) => (b > 1024 * 1024 ? `${(b / 1024 / 1024).toFixed(1)} M
  * Drag-and-drop upload with type and size checks and simulated per-file progress (front end only).
  * SAMPLE behaviour: a file with "fail" in its name simulates a lost connection.
  */
-export function UploadBox({ accept, maxMb = 20, label = "Drag files here or browse", compact = false, onComplete }: Props) {
+export function UploadBox({ accept, maxMb = 20, label = "Drag files here or browse", compact = false, onComplete, samples }: Props) {
   const [items, setItems] = useState<UploadItem[]>([]);
   const [over, setOver] = useState(false);
   const input = useRef<HTMLInputElement>(null);
@@ -64,7 +66,7 @@ export function UploadBox({ accept, maxMb = 20, label = "Drag files here or brow
     run(id, false);
   };
 
-  const sample = () => add([
+  const sample = () => add(samples ?? [
     { name: "Right-to-work_Priya-Shah.pdf", size: 1.2 * 1024 * 1024 },
     { name: "DBS-certificate_Tom-Reid.pdf", size: 640 * 1024 },
     { name: "Insurance_Northwind_fail.pdf", size: 2.4 * 1024 * 1024 },

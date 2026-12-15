@@ -2,14 +2,26 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Flag, LogOut } from "lucide-react";
+import { Flag, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useRole } from "@/kit/role/RoleContext";
 import { useStore } from "@/kit/data/store";
 import { ORG } from "@/kit/data/cms";
 import { A, NAV_GROUPS, isActive } from "./nav";
 import { ReportIssueDialog } from "./ReportIssueDialog";
 
-export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
+/** Label shown beside the icon rail on hover or keyboard focus when the sidebar is collapsed. */
+function RailTip({ text }: { text: string }) {
+  return (
+    <span aria-hidden className="pointer-events-none absolute left-full top-1/2 z-50 ml-3 hidden -translate-y-1/2 whitespace-nowrap rounded-[6px] bg-heading px-2.5 py-1 text-[12px] font-semibold text-surface shadow-lg group-hover:block group-focus-visible:block">
+      {text}
+    </span>
+  );
+}
+
+type Props = { onNavigate?: () => void; collapsed?: boolean; onToggle?: () => void };
+
+/** On desktop the sidebar collapses to a 72px icon rail (onToggle); the phone drawer always shows it in full. */
+export function Sidebar({ onNavigate, collapsed = false, onToggle }: Props) {
   const path = usePathname();
   const { isAdmin, userName, role } = useRole();
   const [report, setReport] = useState(false);
@@ -17,23 +29,36 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
   const unread = useStore((s) => s.notifications.filter((n) => n.unread).length);
   const badges: Record<string, number> = { Approvals: pending, Notifications: unread };
   const initials = userName.split(" ").map((p) => p[0]).join("");
-  const link = "flex items-center gap-3 h-10 px-3 rounded-[8px] text-[14px] border";
+  const link = `group relative flex items-center gap-3 h-10 rounded-[8px] text-[14px] border ${collapsed ? "justify-center px-0" : "px-3"}`;
 
   return (
-    <nav aria-label="Main" className="flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-5">
-      <Link href={A} onClick={onNavigate} className="flex items-center px-2 mb-4" >
-        <span className="font-display text-[26px] font-bold tracking-[0.12em] text-white leading-none">AILA</span>
-        <span className="ml-2 text-[11px] uppercase tracking-wider text-sidebar-text/80">CMS</span>
-      </Link>
-      <div className="flex items-center gap-2.5 rounded-[8px] bg-sidebar-hover px-3 py-2 mb-4">
-        <span className="w-8 h-8 rounded-[6px] bg-[#9cc79a] text-sidebar font-bold text-[12px] flex items-center justify-center">{ORG.initials}</span>
-        <div className="min-w-0"><p className="text-white text-[13px] font-semibold truncate">{ORG.name}</p><p className="text-[10px] uppercase tracking-wider">{ORG.sub}</p></div>
+    <nav aria-label="Main" className="on-dark flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-6">
+      <div className={`flex items-center mb-4 ${collapsed ? "justify-center" : ""}`}>
+        {!collapsed && (
+          <Link href={A} onClick={onNavigate} className="flex items-center px-2" >
+            <span className="font-display text-[26px] font-bold tracking-[0.12em] text-sidebar-text leading-none">AILA</span>
+            <span className="ml-2 text-[12px] uppercase tracking-wider text-sidebar-muted">CMS</span>
+          </Link>
+        )}
+        {onToggle && (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={!collapsed}
+            aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}
+            title={collapsed ? "Expand navigation" : "Collapse navigation"}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-[8px] text-sidebar-muted hover:bg-sidebar-hover hover:text-sidebar-text ${collapsed ? "" : "ml-auto"}`}
+          >
+            {collapsed ? <PanelLeftOpen size={18} aria-hidden /> : <PanelLeftClose size={18} aria-hidden />}
+          </button>
+        )}
       </div>
-      {NAV_GROUPS.map((g) => {
+      {!collapsed && <p className="px-3 mb-5 text-[13px] text-sidebar-muted truncate">{ORG.name}</p>}
+      {NAV_GROUPS.map((g, gi) => {
         const items = g.items.filter((n) => !n.adminOnly || isAdmin);
         return (
-          <div key={g.title} className="mb-3">
-            <p className="px-3 mb-1 text-[11px] uppercase tracking-wider text-sidebar-text/70">{g.title}</p>
+          <div key={g.title} className={collapsed && gi ? "mb-3 border-t border-sidebar-border pt-3" : "mb-3"}>
+            {!collapsed && <p className="px-3 mb-1 text-[12px] text-sidebar-muted">{g.title}</p>}
             <ul className="space-y-0.5">
               {items.map((item) => {
                 const active = isActive(item, path);
@@ -42,29 +67,41 @@ export function Sidebar({ onNavigate }: { onNavigate?: () => void }) {
                 return (
                   <li key={item.href}>
                     <Link href={item.href} onClick={onNavigate} aria-current={active ? "page" : undefined}
-                      className={`${link} ${active ? "bg-sidebar-active border-[#3f6b5b] text-white font-semibold" : "border-transparent hover:bg-sidebar-hover"}`}>
+                      aria-label={collapsed ? (count > 0 ? `${item.label}, ${count} new` : item.label) : undefined}
+                      className={`${link} ${active ? "bg-sidebar-active border-sidebar-active-border font-semibold" : "border-transparent hover:bg-sidebar-hover"}`}>
                       <Icon size={18} aria-hidden />
-                      <span className="flex-1">{item.label}</span>
-                      {count > 0 && <span className="min-w-6 h-6 px-1.5 rounded-full bg-[#9cc79a] text-sidebar text-[12px] font-bold flex items-center justify-center" aria-label={`${count} new`}>{count}</span>}
+                      {collapsed ? (
+                        <>
+                          {count > 0 && <span aria-hidden className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-sidebar-text" />}
+                          <RailTip text={count > 0 ? `${item.label} (${count})` : item.label} />
+                        </>
+                      ) : (
+                        <>
+                          <span className="flex-1">{item.label}</span>
+                          {count > 0 && <span className="text-[13px] text-sidebar-muted">{count}<span className="sr-only"> new</span></span>}
+                        </>
+                      )}
                     </Link>
                   </li>
                 );
               })}
               {g.title === "Administration" && (
-                <li><button type="button" onClick={() => setReport(true)} className={`${link} w-full border-transparent hover:bg-sidebar-hover`}><Flag size={18} aria-hidden />Report an issue</button></li>
+                <li><button type="button" onClick={() => setReport(true)} aria-label={collapsed ? "Report an issue" : undefined} className={`${link} w-full border-transparent hover:bg-sidebar-hover`}><Flag size={18} aria-hidden />{collapsed ? <RailTip text="Report an issue" /> : "Report an issue"}</button></li>
               )}
             </ul>
           </div>
         );
       })}
       <div className="mt-auto space-y-1 pt-4">
-        <Link href={`${A}/login`} className={`${link} border-transparent hover:bg-sidebar-hover`}><LogOut size={18} aria-hidden />Sign out</Link>
-        <div className="flex items-center gap-3 rounded-[8px] bg-sidebar-hover px-3 py-2.5">
-          <span className="w-9 h-9 rounded-full bg-[#9cc79a] text-sidebar font-bold flex items-center justify-center text-[13px]">{initials}</span>
-          <div className="min-w-0">
-            <p className="text-white text-[13px] font-semibold truncate">{userName}</p>
-            <p className="text-[12px] text-sidebar-text/80">{role === "SAT" ? "Strategic Advisor (SAT)" : "University Admin"}</p>
-          </div>
+        <Link href={`${A}/login`} aria-label={collapsed ? `Sign out ${userName}` : undefined} className={`${link} border-transparent hover:bg-sidebar-hover`}><LogOut size={18} aria-hidden />{collapsed ? <RailTip text="Sign out" /> : "Sign out"}</Link>
+        <div className={`flex items-center gap-3 border-t border-sidebar-border pt-4 mt-2 ${collapsed ? "justify-center px-0" : "px-3"}`}>
+          <span className="w-9 h-9 shrink-0 rounded-full bg-sidebar-active text-sidebar-text font-semibold flex items-center justify-center text-[13px]" aria-hidden title={collapsed ? userName : undefined}>{initials}</span>
+          {!collapsed && (
+            <div className="min-w-0">
+              <p className="text-[13px] font-semibold truncate">{userName}</p>
+              <p className="text-[12px] text-sidebar-muted">{role === "SAT" ? "Strategic Advisor (SAT)" : "Admin"}</p>
+            </div>
+          )}
         </div>
       </div>
       <ReportIssueDialog open={report} onClose={() => setReport(false)} />

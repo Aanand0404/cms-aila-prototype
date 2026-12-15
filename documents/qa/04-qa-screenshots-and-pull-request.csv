@@ -1,0 +1,11 @@
+Tester,View,Page,Area,Requirements,Test case,Steps,Expected,Actual,Result,Severity,Screenshot,Console errors,Suggested fix
+"QA, screenshots and pull request","Admin, desktop 1440px",/option-a/approvals/,List,Two-line rows,Rows are two lines with dividers and no boxes,"1. Open Approvals",Two-line divider list,Matches,Pass,None,documents/screenshots/approvals-after-1440.png,,
+"QA, screenshots and pull request","Admin, desktop 1440px",/option-a/approvals/,Panel,Side panel,Row click opens panel with Approve and Return,"1. Click Insurance row",Panel with details and actions,Matches,Pass,None,documents/screenshots/approvals-after-panel-1440.png,,
+"QA, screenshots and pull request","Admin, desktop 1440px",/option-a/approvals/,Focus,Focus return,Esc closes panel and focus returns to the row,"1. Open row 2. Press Esc",Panel closed and row focused with outline,Matches,Pass,None,,,
+"QA, screenshots and pull request","Admin, desktop 1440px",/option-a/approvals/?state=empty,Empty state,Short empty state,Empty state shows one line,"1. Open ?state=empty",Nothing waiting on you.,Shown (fixed in this step),Pass,None,,,
+"QA, screenshots and pull request","Admin, desktop 1440px",/option-a/approvals/,Copy,Plain wording,Label and old value separated,"1. Read rows",End date: as issued -> +8 weeks,Fixed in this step,Pass,None,documents/screenshots/approvals-after-1440.png,,
+"QA, screenshots and pull request","Admin, 375 to 1400px",/option-a/approvals/,Responsive,No sideways scroll,Responsive matrix,"1. Run at 375 768 1024 1400",0px overflow,0px overflow and no console errors,Pass,None,,,
+"QA, screenshots and pull request","Admin",/option-a/approvals/,Accessibility,WCAG 2.2 AA,axe-core,"1. Run axe",No serious violations,0 violations,Pass,None,,,
+"QA, screenshots and pull request","Admin and SAT",/option-a/approvals/,Permissions,Role permissions,Earlier step verified both roles act on own items; higher tier read-only,"1. See roles step",As before,8 of 8 passed earlier; not changed in this step,Pass,None,,,
+"QA, screenshots and pull request","Build",npm test,Tests,New tests,Export and approvals tests,"1. npm test",Pass,Pass (13 new checks),Pass,None,,,
+"QA, screenshots and pull request","Build",npm run build,Static export,Static export,Build and index.html at root,"1. npm run build 2. GET /",200 text/html,200 text/html,Pass,None,,,

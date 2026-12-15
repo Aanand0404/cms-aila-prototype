@@ -12,7 +12,9 @@ export function useMockLoad(ms = 700): { state: LoadState; retry: () => void } {
   const params = useSearchParams();
   const forced = params.get("state");
   const [state, setState] = useState<LoadState>("loading");
-  const [ignoreForced, setIgnoreForced] = useState(false);
+  // Retry ignores the forced state it was pressed on only; choosing another state forces it again.
+  const [retriedFor, setRetriedFor] = useState<string | null>(null);
+  const ignoreForced = retriedFor !== null && retriedFor === forced;
 
   useEffect(() => {
     setState("loading");
@@ -24,6 +26,6 @@ export function useMockLoad(ms = 700): { state: LoadState; retry: () => void } {
     return () => clearTimeout(t);
   }, [forced, ms, ignoreForced]);
 
-  const retry = useCallback(() => { setIgnoreForced(true); }, []);
+  const retry = useCallback(() => { setRetriedFor(forced); }, [forced]);
   return { state, retry };
 }

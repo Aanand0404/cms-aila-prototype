@@ -23,15 +23,15 @@ export default function Notifications() {
   return (
     <>
       <PageHeader title="Notifications" badge={<SampleTag />}
-        primary={<Button onClick={() => { markAllRead(); toast.success("All notifications marked as read."); }} disabled={unread === 0}>Mark all as read</Button>} />
+        primary={<Button onClick={() => { markAllRead(); toast.success("All marked as read."); }} disabled={unread === 0}>Mark all as read</Button>} />
       <div className="flex flex-wrap items-center gap-3">
         <Tabs base={`${A}/notifications`} active={tab} tabs={[{ key: "unread", label: "Unread", count: unread }, { key: "read", label: "Read", count: all.length - unread }]} />
         <label className="ml-auto mb-5 text-[13px] text-muted flex items-center gap-2">Sort
-          <select value={newest ? "new" : "old"} onChange={(e) => setNewest(e.target.value === "new")} className="h-9 rounded-[6px] border border-line bg-surface px-2 text-heading"><option value="new">Date and time, newest first</option><option value="old">Date and time, oldest first</option></select>
+          <select value={newest ? "new" : "old"} onChange={(e) => setNewest(e.target.value === "new")} className="h-9 rounded-[6px] border border-line bg-surface px-2 text-heading"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
         </label>
       </div>
       <Card>
-        {list.length === 0 ? <EmptyState icon={BellOff} message={tab === "unread" ? "You're all caught up." : "No read notifications yet."} actionLabel="Go to the Dashboard" href={A} /> : (
+        {list.length === 0 ? <EmptyState icon={BellOff} message={tab === "unread" ? "No unread notifications." : "No read notifications."} actionLabel="Go to the Dashboard" href={A} /> : (
           <ul>{list.map((n) => (
             <li key={n.id} className="border-t border-line first:border-0">
               <Link href={`${A}/${n.href}`} className="flex gap-4 py-3.5 pt-4 hover:bg-surface-2 -mx-2 px-2 rounded">

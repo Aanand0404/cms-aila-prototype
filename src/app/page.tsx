@@ -1,42 +1,56 @@
 import Link from "next/link";
-import { ArrowRight, LayoutPanelLeft, ListTodo } from "lucide-react";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { DIRECTIONS } from "@/kit/directions";
+import { SAMPLE_LABEL } from "@/kit/data/sample";
 
-const OPTIONS = [
-  { href: "/option-a", label: "Option A", name: "AILA Classic", icon: LayoutPanelLeft, text: "A sibling of AILA: left sidebar, summary-card home, full tables with filters and a dedicated upload page." },
-  { href: "/option-b", label: "Option B", name: "Task-first Workspace", icon: ListTodo, text: "Built around what needs you today: slim top bar, task inbox with inline actions, side-panel details and drop-anywhere upload." },
+const ROWS: { key: "home" | "approvals" | "navigation"; label: string }[] = [
+  { key: "home", label: "Home" },
+  { key: "approvals", label: "Approvals" },
+  { key: "navigation", label: "Getting around" },
 ];
 
-const PAGES = [
-  ["/option-a", "Dashboard"], ["/option-a/students", "Students"], ["/option-a/companies", "Companies"],
-  ["/option-a/contracts", "Contracts"], ["/option-a/contracts/new", "New contract"], ["/option-a/compliance", "Compliance"],
-  ["/option-a/approvals", "Approvals"], ["/option-a/variations", "Variations"], ["/option-a/users", "Users"],
-  ["/option-a/import", "Import"], ["/option-a/bulk-upload", "Bulk upload"], ["/option-a/notifications", "Notifications"],
-  ["/option-a/login", "Login"],
-];
-
+/** Comparison landing page: three directions, one shared foundation, side by side. */
 export default function Landing() {
   return (
-    <main className="mx-auto flex min-h-screen max-w-[1040px] flex-col justify-center px-6 py-16">
-      <p className="mb-2 text-sm font-semibold uppercase tracking-wider text-primary">CMS redesign · prototypes with sample data</p>
-      <h1 className="mb-3 text-4xl font-bold">Two ways to redesign the CMS in AILA&apos;s theme</h1>
-      <p className="mb-10 max-w-2xl text-[15px] text-muted">Same theme, same CMS functions and records. Different structure and flow. Use the role switcher inside each option to compare what Admins and Strategic Advisors see.</p>
-      <div className="grid gap-6 md:grid-cols-2">
-        {OPTIONS.filter((o) => o.href !== "/option-b" || process.env.NEXT_PUBLIC_SHOW_OPTION_B === "1").map((o) => (
-          <Link key={o.href} href={o.href} className="group rounded-[12px] border border-line bg-surface p-7 shadow-card transition-colors hover:border-primary">
-            <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-[10px] bg-tint text-primary"><o.icon size={24} aria-hidden /></span>
-            <p className="text-sm font-semibold text-muted">{o.label}</p>
-            <h2 className="mb-2 text-2xl font-bold">{o.name}</h2>
-            <p className="mb-5 text-[15px]">{o.text}</p>
-            <span className="inline-flex items-center gap-1.5 font-semibold text-primary">Open {o.label} <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" aria-hidden /></span>
-          </Link>
-        ))}
-      </div>
-      <h2 className="mb-3 mt-10 text-lg font-bold">Option A pages</h2>
-      <ul className="flex flex-wrap gap-2">
-        {PAGES.map(([href, label]) => (
-          <li key={href}><Link href={href} className="inline-block rounded-[6px] border border-line bg-surface px-3 py-1.5 text-sm font-semibold hover:border-primary hover:text-primary">{label}</Link></li>
+    <main id="main" className="mx-auto max-w-page px-6 py-20">
+      <p className="text-meta font-semibold uppercase tracking-wider text-primary">CMS redesign &middot; prototype</p>
+      <h1 className="mt-2 font-display text-display text-heading">Three directions, one foundation</h1>
+      <p className="mt-4 max-w-read text-lead text-body">
+        Each direction uses the same AILA tokens, the same components and the same sample records, so the only
+        difference is structure and flow. All data is fictional.
+      </p>
+
+      <ul className="mt-14 grid gap-6 lg:grid-cols-3">
+        {DIRECTIONS.map((d) => (
+          <li key={d.slug} className="flex flex-col rounded-panel border border-line bg-surface p-7 shadow-card">
+            <span className="flex h-11 w-11 items-center justify-center rounded-card bg-tint text-primary"><d.icon size={21} aria-hidden /></span>
+            <p className="mt-6 text-meta text-muted">Direction {d.number} &middot; {d.kind}</p>
+            <h2 className="mt-1 font-display text-h2 text-heading">{d.name}</h2>
+            <p className="mt-3 text-copy text-body">{d.idea}</p>
+            <dl className="mt-6 space-y-4 border-t border-line pt-5">
+              {ROWS.map((r) => (
+                <div key={r.key}>
+                  <dt className="text-meta text-muted">{r.label}</dt>
+                  <dd className="text-copy text-heading">{d[r.key]}</dd>
+                </div>
+              ))}
+            </dl>
+            <Link href={d.href} className="mt-8 inline-flex items-center gap-1.5 self-start rounded-ctl text-copy font-semibold text-primary hover:underline">
+              Open {d.name} <ArrowRight size={16} aria-hidden />
+            </Link>
+          </li>
         ))}
       </ul>
+
+      <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-line pt-6 text-copy text-muted">
+        <Link href="/foundation/" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+          <BookOpen size={16} aria-hidden /> Shared foundation: tokens and components
+        </Link>
+        <Link href="/option-a/" className="inline-flex items-center gap-2 font-semibold text-primary hover:underline">
+          Option A: AILA Classic <ArrowRight size={16} aria-hidden />
+        </Link>
+        <span>Switch role (Admin or Strategic Advisor) and theme from the &ldquo;{SAMPLE_LABEL}&rdquo; menu inside any direction.</span>
+      </div>
     </main>
   );
 }

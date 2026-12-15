@@ -1,0 +1,248 @@
+{
+  "direction-1-home": {
+    "url": "http://127.0.0.1:8204/direction-1/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "630",
+      "lineHeight": "33.04px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "22px",
+      "weight": "610",
+      "lineHeight": "26.4px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "direction-1-approvals": {
+    "url": "http://127.0.0.1:8204/direction-1/approvals/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "630",
+      "lineHeight": "33.04px"
+    },
+    "h2": null,
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "direction-2-home": {
+    "url": "http://127.0.0.1:8204/direction-2/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "630",
+      "lineHeight": "33.04px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "22px",
+      "weight": "610",
+      "lineHeight": "26.4px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "direction-2-approvals": {
+    "url": "http://127.0.0.1:8204/direction-2/approvals/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "630",
+      "lineHeight": "33.04px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "22px",
+      "weight": "610",
+      "lineHeight": "26.4px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "direction-3-home": {
+    "url": "http://127.0.0.1:8204/direction-3/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "36px",
+      "weight": "580",
+      "lineHeight": "45px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "12px",
+      "weight": "600",
+      "lineHeight": "18.6px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "direction-3-approvals": {
+    "url": "http://127.0.0.1:8204/direction-3/approvals/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "630",
+      "lineHeight": "33.04px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "18px",
+      "weight": "610",
+      "lineHeight": "25.2px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "fontsLoaded": []
+  },
+  "option-a-home": {
+    "url": "http://127.0.0.1:8203/option-a/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "700",
+      "lineHeight": "35px"
+    },
+    "h2": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "16px",
+      "weight": "700",
+      "lineHeight": "24.8px"
+    },
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "12px",
+      "weight": "600",
+      "lineHeight": "18.6px"
+    },
+    "fontsLoaded": []
+  },
+  "option-a-approvals": {
+    "url": "http://127.0.0.1:8203/option-a/approvals/",
+    "status": 200,
+    "console_errors": [],
+    "cls": 0,
+    "body": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "14px",
+      "weight": "400",
+      "lineHeight": "21.7px"
+    },
+    "h1": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "28px",
+      "weight": "700",
+      "lineHeight": "35px"
+    },
+    "h2": null,
+    "h3": null,
+    "button": {
+      "family": "\"Geist Variable\", \"Segoe UI\", system-ui, sans-serif",
+      "size": "12px",
+      "weight": "600",
+      "lineHeight": "18.6px"
+    },
+    "fontsLoaded": []
+  }
+}

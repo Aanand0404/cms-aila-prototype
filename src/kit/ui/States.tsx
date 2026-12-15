@@ -46,15 +46,15 @@ export function ProgressLoader({ message, value, total }: { message: string; val
   );
 }
 
-/** One sentence, one button. */
+/** One sentence, at most one button (leave actionLabel out when there is nothing to do, e.g. an empty inbox). */
 export function EmptyState({ icon: Icon = Inbox, message, actionLabel, href, onAction }: {
-  icon?: LucideIcon; message: string; actionLabel: string; href?: string; onAction?: () => void;
+  icon?: LucideIcon; message: string; actionLabel?: string; href?: string; onAction?: () => void;
 }) {
   return (
     <div className="card flex flex-col items-center justify-center text-center px-6 py-16">
       <div className="w-12 h-12 rounded-full bg-tint text-primary flex items-center justify-center mb-4"><Icon size={22} aria-hidden /></div>
-      <p className="text-[15px] text-heading mb-5 max-w-[420px]">{message}</p>
-      {href ? <ButtonLink href={href}>{actionLabel}</ButtonLink> : <Button onClick={onAction}>{actionLabel}</Button>}
+      <p className={`text-[15px] text-heading max-w-[420px] ${actionLabel ? "mb-5" : ""}`}>{message}</p>
+      {actionLabel && (href ? <ButtonLink href={href}>{actionLabel}</ButtonLink> : <Button onClick={onAction}>{actionLabel}</Button>)}
     </div>
   );
 }

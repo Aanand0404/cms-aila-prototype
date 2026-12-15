@@ -1,12 +1,13 @@
 "use client";
-import { useSyncExternalStore } from "react";
-import { approvals as seedApprovals, contracts as seedContracts, notifications as seedNotifications, users as seedUsers, variations as seedVariations } from "./sample";
-import type { Approval, Contract, Notification, User, Variation } from "./types";
+import { useState, useSyncExternalStore } from "react";
+import { createStableSelector } from "./stableSelect";
+import { approvals as seedApprovals, companies as seedCompanies, contracts as seedContracts, notifications as seedNotifications, students as seedStudents, users as seedUsers, variations as seedVariations } from "./sample";
+import type { Approval, Company, Contract, Notification, Student, User, Variation } from "./types";
 
 /** In-memory session store so actions (approve, return, withdraw, mark read) persist while navigating. Resets on reload. */
-type State = { approvals: Approval[]; contracts: Contract[]; notifications: Notification[]; users: User[]; variations: Variation[] };
+type State = { approvals: Approval[]; contracts: Contract[]; notifications: Notification[]; users: User[]; variations: Variation[]; students: Student[]; companies: Company[] };
 
-let state: State = { approvals: seedApprovals, contracts: seedContracts, notifications: seedNotifications, users: seedUsers, variations: seedVariations };
+let state: State = { approvals: seedApprovals, contracts: seedContracts, notifications: seedNotifications, users: seedUsers, variations: seedVariations, students: seedStudents, companies: seedCompanies };
 const listeners = new Set<() => void>();
 
 export function update(fn: (s: State) => State) {
@@ -16,8 +17,12 @@ export function update(fn: (s: State) => State) {
 
 const subscribe = (l: () => void) => { listeners.add(l); return () => listeners.delete(l); };
 
+/** Subscribes to one slice of the store. Results are shallow-compared, so a selector that builds a
+ *  new array or object (filter, map, literal) cannot trigger an infinite re-render (React #185). */
 export function useStore<T>(select: (s: State) => T): T {
-  return useSyncExternalStore(subscribe, () => select(state), () => select(state));
+  const [stable] = useState(() => createStableSelector<State, T>());
+  const getSnapshot = () => stable(state, select);
+  return useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
 }
 
 export const setApprovalStatus = (id: string, status: Approval["status"]) =>
@@ -31,3 +36,13 @@ export const removeNotification = (id: string) => update((s) => ({ ...s, notific
 export const setUser = (id: string, patch: Partial<User>) =>
   update((s) => ({ ...s, users: s.users.map((u) => (u.id === id ? { ...u, ...patch } : u)) }));
 export const removeUser = (id: string) => update((s) => ({ ...s, users: s.users.filter((u) => u.id !== id) }));
+
+/* Added for record edits and the wizards (Direction 1); additive, existing helpers unchanged. */
+export const setStudent = (id: string, patch: Partial<Student>) =>
+  update((s) => ({ ...s, students: s.students.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
+export const setCompany = (id: string, patch: Partial<Company>) =>
+  update((s) => ({ ...s, companies: s.companies.map((x) => (x.id === id ? { ...x, ...patch } : x)) }));
+export const addContract = (c: Contract) => update((s) => ({ ...s, contracts: [c, ...s.contracts] }));
+export const addVariation = (v: Variation) => update((s) => ({ ...s, variations: [v, ...s.variations] }));
+export const addApproval = (a: Approval) => update((s) => ({ ...s, approvals: [a, ...s.approvals] }));
+export const addUser = (u: User) => update((s) => ({ ...s, users: [...s.users, u] }));
