@@ -10,8 +10,8 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 |---|---|
 | Build | not recorded |
 | Environment | not recorded |
-| Checks recorded | 105 |
-| Passed / failed / blocked | 74 / 21 / 7 |
+| Checks recorded | 116 |
+| Passed / failed / blocked | 82 / 24 / 7 |
 
 ## Open failures
 
@@ -37,6 +37,9 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 | Critical | Open at 375px | /direction-3/companies/?id=c2 | Same crash at phone width | none |
 | Low | Count items on Needs you today | /direction-1/ | The home lists all 14 items at once (3 shown above the fold on desktop, 14 rows on phone), | documents/screenshots/qa5-d1-after-escape-375.png |
 | Low | Read the greeting date | /direction-1/ home | Shows Friday 4 December 2026 while today is 14/12/2026; overdue counts are relative to 4 D | documents/screenshots/qa5-d1-home-375.png |
+| Medium | SAT sees own submission | Direction 1 approvals | VR-031 by Daniel Okafor in his own queue (not changed) | documents/screenshots/ux-d1-sat-approvals-1440.png |
+| Low | Sample data | Staff list in public JS chunk | Includes e.marsh@ucl.ac.uk | none |
+| Low | Advisory | npm audit | 1 high via next/postcss, no fix available | none |
 | Low | Home lists only a few items | /direction-1/ | Lists all 14 items; greeting date is sample 04/12/2026 | documents/screenshots/final-d1-home-1440.png |
 
 ## Checks that could not run
@@ -63,6 +66,6 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 
 - The build and environment were not recorded, so this report cannot say exactly what it assessed.
 - 7 check(s) could not run and were not retried.
-- 2 failure(s) have no screenshot.
+- 4 failure(s) have no screenshot.
 
 Full results: `documents/qa-report.csv`.
