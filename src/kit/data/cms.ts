@@ -7,8 +7,8 @@ import type { Contract, Student } from "./types";
  */
 export const ORG = { name: "UCL Computer Science", initials: "UC", sub: "Placement contracts" };
 
-export type Membership = "Bronze" | "Silver" | "Gold" | "Platinum";
-export const MEMBERSHIPS: Membership[] = ["Bronze", "Silver", "Gold", "Platinum"];
+export type Membership = "Bronze" | "Silver" | "Platinum";
+export const MEMBERSHIPS: Membership[] = ["Bronze", "Silver", "Platinum"];
 export const COURSES = ["IXN", "IXN Pro"] as const;
 
 export type CompanyFacts = {

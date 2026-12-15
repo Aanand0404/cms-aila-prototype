@@ -1,12 +1,54 @@
 {
-  "awaiting_decision": 1,
+  "awaiting_decision": 2,
   "requests": [
     {
       "action": "file_defect",
       "target_resource": "jira",
       "risk_classification": "low",
       "requester_agent": "QA Engineer",
-      "mission_ref": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+      "mission_ref": "974b566f-77c2-4220-a1c5-00db2b6ea133",
+      "task_ref": null,
+      "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
+      "action_context": {
+        "defect_key": "e307843dc72804587b96649ca0d0631e",
+        "severity": "Low",
+        "root_cause_status": "hypothesis",
+        "occurrences": 1,
+        "requirements": [
+          "AC: every tier shows name"
+        ],
+        "evidence": [
+          "documents/screenshots/qa2-companies-phone.png"
+        ],
+        "issue": {
+          "summary": "Membership column on phone",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Membership column on phone\n**Where.** /option-a/companies/\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Allow the table to scroll visibly or stack the tier pill under the company name on phone\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 974b566f-77c2-4220-a1c5-00db2b6ea133\n- Requirements: AC: every tier shows name\n\n**Evidence.**\n- documents/screenshots/qa2-companies-phone.png",
+          "issueType": "Bug",
+          "priority": "Low",
+          "labels": [
+            "agent-raised",
+            "qa-automation"
+          ],
+          "triaged": false,
+          "ticket_worthy": false,
+          "severity": "Low",
+          "root_cause_status": "hypothesis",
+          "evidence": [
+            "documents/screenshots/qa2-companies-phone.png"
+          ],
+          "requirements": [
+            "AC: every tier shows name"
+          ]
+        }
+      },
+      "dedupe_key": "e307843dc72804587b96649ca0d0631e"
+    },
+    {
+      "action": "file_defect",
+      "target_resource": "jira",
+      "risk_classification": "low",
+      "requester_agent": "QA Engineer",
+      "mission_ref": "974b566f-77c2-4220-a1c5-00db2b6ea133",
       "task_ref": null,
       "justification": "1 failing check(s) grouped into one defect at Low severity. Root cause is hypothesis. Raising this as a Jira issue needs a person's decision: no agent verdict has been reviewed.",
       "action_context": {
@@ -22,7 +64,7 @@
         ],
         "issue": {
           "summary": "Title and actions layout",
-          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 53420c31-6887-4b6a-8f2f-0957c7650e07\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
+          "description": "Found by automated testing. **This has not been triaged by a person.**\n\n**What failed.** Title and actions layout\n**Where.** /option-a/contracts/?id=k1\n**How often.** 1 check(s): unlabelled\n\n**Root cause (hypothesis).** Not established. A tester suggested: Stack action buttons under title below 640px (pre-existing, outside mission scope)\n\nThis cause is a hypothesis, not a finding. Confirm it before acting on it.\n\n**What was tested.**\n- Build: not recorded\n- Environment: not recorded\n- Run: 974b566f-77c2-4220-a1c5-00db2b6ea133\n- Requirements: Existing page (not changed by mission)\n\n**Evidence.**\n- documents/screenshots/record-phone-375.png",
           "issueType": "Bug",
           "priority": "Low",
           "labels": [

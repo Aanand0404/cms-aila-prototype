@@ -1,0 +1,6 @@
+Tester,View,Page,Area,Requirements,Test case,Steps,Expected,Actual,Result,Severity,Screenshot,Console errors,Suggested fix
+"Test in browser, verify build and open the pull request","Desktop 1440px",/option-a/,Dashboard,Tiers,Donut counts and names,"1. Open dashboard",Bronze 2 Silver 3 Platinum 3 total 8,Matches,Pass,None,documents/screenshots/final-dashboard-1440.png,none,
+"Test in browser, verify build and open the pull request","Desktop 1440px",/option-a/,Dashboard,Tiers,Click a tier opens filtered list,"1. Click tier in donut","Filtered list","No tier strip, clickable tier or View as table exists on main",Blocked,None,,none,Build in a separate change if wanted
+"Test in browser, verify build and open the pull request","Source",repo,Gold removal,No Gold,grep -ri gold in src and out,"1. grep","No matches","No matches",Pass,None,,,
+"Test in browser, verify build and open the pull request","Build",repo,Build,BASE_PATH empty,Build and 13 export checks,"1. BASE_PATH= npm run build 2. npm test","out produced, tests pass","Passed",Pass,None,,,
+"Test in browser, verify build and open the pull request","Widths 375-1400",both,Responsive and axe,WCAG 2.2 AA,Matrix and axe,run_check,"No overflow, 0 serious","8/8 clean, 0 violations",Pass,None,,none,

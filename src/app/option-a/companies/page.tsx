@@ -14,7 +14,7 @@ import { A } from "../_components/nav";
 import { CompanyDetail } from "./CompanyDetail";
 import { AddCompanyDialog } from "./AddCompanyDialog";
 
-const tierTone = { Platinum: "lilac", Gold: "amber", Silver: "blue", Bronze: "amber" } as const;
+const tierTone = { Platinum: "lilac", Silver: "blue", Bronze: "amber" } as const;
 const sel = "h-10 rounded-[6px] border border-line bg-surface px-3 text-[14px]";
 
 export default function Companies() {

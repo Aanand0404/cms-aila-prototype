@@ -1,18 +1,26 @@
 {
-  "run_id": "53420c31-6887-4b6a-8f2f-0957c7650e07",
+  "run_id": "974b566f-77c2-4220-a1c5-00db2b6ea133",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-09T10:59:27+00:00",
+  "generated_at": "2026-12-15T15:43:10+00:00",
   "status": "failed",
   "counts": {
-    "fail": 1,
-    "blocked": 4,
-    "pass": 20
+    "fail": 2,
+    "blocked": 5,
+    "pass": 25
   },
   "open_by_severity": {
-    "low": 3
+    "medium": 1,
+    "low": 4
   },
   "requirements_covered": [
+    "AC: counts match donut",
+    "AC: every tier shows name",
+    "AC: filters use Bronze, Silver, Platinum",
+    "AC: no Gold",
+    "AC: no console errors",
+    "AC: tier name and count",
+    "Brief: click a tier opens filtered list",
     "Close via X",
     "Deep links and refresh",
     "Done-when 1",
@@ -26,17 +34,20 @@
     "Root index.html",
     "Slide-over opens from right",
     "Trigger selector",
-    "Works on every page"
+    "Works on every page",
+    "tier order"
   ],
   "requirements_failed": [
+    "AC: every tier shows name",
     "Existing page (not changed by mission)"
   ],
   "testers": [
     "Check the screens and states",
     "QA, redeploy preview, package zip and open the pull request"
   ],
-  "checks": 26,
+  "checks": 34,
   "evidence": [
+    "Low",
     "None",
     "documents/screenshots/ask-aila-admin-qa-1440.png",
     "documents/screenshots/ask-aila-record-qa-1440.png",
@@ -50,6 +61,10 @@
     "documents/screenshots/final-ask-aila-student-record-1440.png",
     "documents/screenshots/final-index-1440.png",
     "documents/screenshots/index-1440.png",
+    "documents/screenshots/qa2-companies-desktop.png",
+    "documents/screenshots/qa2-companies-phone.png",
+    "documents/screenshots/qa2-dashboard-desktop.png",
+    "documents/screenshots/qa2-dashboard-phone.png",
     "documents/screenshots/record-phone-375.png"
   ],
   "report": "documents/qa-report.csv"
