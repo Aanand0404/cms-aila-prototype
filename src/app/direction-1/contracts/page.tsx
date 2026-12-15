@@ -18,6 +18,7 @@ import { Timeline } from "../_d1/Timeline";
 import { RecordCard, pick } from "../_d1/RecordCard";
 import { Segmented } from "../_d1/Segmented";
 import { Loadable } from "../_d1/Loadable";
+import { describeContractQuery, hasContractQuery, matchesContract, readContractQuery } from "../_d1/contractQuery";
 import { recordHref, to } from "../_d1/href";
 
 /** The one next step for a contract, chosen from its state. */
@@ -73,7 +74,9 @@ export default function ContractsPage() {
   const params = useSearchParams();
   const all = useStore((x) => x.contracts);
   const [filter, setFilter] = useState<Filter>(params.get("filter") === "expiring" ? "expiring" : "all");
-  const list = useMemo(() => all.filter((c) => (filter === "expiring" ? isExpiring(c) : filter === "returned" ? c.returned : true)), [all, filter]);
+  const query = useMemo(() => readContractQuery(params), [params]);
+  const scoped = useMemo(() => all.filter((c) => matchesContract(c, query)), [all, query]);
+  const list = useMemo(() => scoped.filter((c) => (filter === "expiring" ? isExpiring(c) : filter === "returned" ? c.returned : true)), [scoped, filter]);
   const id = params.get("id");
   const selected = pick(list, id) ?? pick(all, id);
   return (
@@ -83,11 +86,19 @@ export default function ContractsPage() {
       <Loadable empty="No contracts yet. Start one with New contract." emptyIcon={FileText}>
         <SplitView hasSelection={!!id} backHref={to("contracts")} backLabel="All contracts"
           list={
-            <ListColumn filters={<Segmented label="Filter contracts" value={filter} onChange={setFilter} options={[
-              { value: "all", label: "All", count: all.length },
-              { value: "expiring", label: "Ending soon", count: all.filter(isExpiring).length },
-              { value: "returned", label: "Returned", count: all.filter((c) => c.returned).length },
-            ]} />}>
+            <ListColumn filters={<>
+              {hasContractQuery(query) && (
+                <p className="mb-2 text-meta text-muted" role="status">
+                  Filtered: <span className="font-medium text-heading">{describeContractQuery(query)}</span> ({scoped.length}).{" "}
+                  <Link href={to("contracts")} className="font-medium text-primary hover:underline">Clear filter</Link>
+                </p>
+              )}
+              <Segmented label="Filter contracts" value={filter} onChange={setFilter} options={[
+                { value: "all", label: "All", count: scoped.length },
+                { value: "expiring", label: "Ending soon", count: scoped.filter(isExpiring).length },
+                { value: "returned", label: "Returned", count: scoped.filter((c) => c.returned).length },
+              ]} />
+            </>}>
               {list.length === 0 ? <p className="card p-5 text-copy text-muted">Nothing here right now.</p> : (
                 <RowList label="Contracts">
                   {list.map((c) => (

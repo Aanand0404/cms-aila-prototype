@@ -19,7 +19,7 @@ export const DIRECTIONS: Direction[] = [
   {
     slug: "direction-1", href: "/direction-1/", number: 1, name: "Calm Inbox", kind: "Conventional", icon: Inbox,
     idea: "A task inbox and list and detail split views. Familiar, quiet and complete.",
-    home: "\u201cNeeds you today\u201d, sorted by urgency",
+    home: "Quiet dashboard: tier strip, needs attention, expiring contracts and charts",
     approvals: "Split review: document left, the change and your decision right",
     navigation: "Slim sidebar with five sections",
   },

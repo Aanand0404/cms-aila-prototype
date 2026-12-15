@@ -5,6 +5,7 @@ import { Leaf, LogOut, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useRole } from "@/kit/role/RoleContext";
 import { useStore } from "@/kit/data/store";
 import { approvalTasks } from "@/kit/data/tasks";
+import { useNotifications } from "../_notify/store";
 import { NAV } from "./nav";
 import { BASE, to } from "./href";
 
@@ -31,8 +32,8 @@ export function Sidebar({ onNavigate, collapsed = false, onToggle }: Props) {
   const path = usePathname() ?? "";
   const { isAdmin, userName, role } = useRole();
   const approvals = useStore((s) => s.approvals);
-  const notifications = useStore((s) => s.notifications);
-  const counts = { approvals: approvalTasks(approvals).length, notifications: notifications.filter((n) => n.unread).length };
+  const { unread } = useNotifications();
+  const counts = { approvals: approvalTasks(approvals).length, notifications: unread };
 
   return (
     <div className="flex h-full flex-col bg-forest text-white">

@@ -7,6 +7,7 @@ import { GlobalSearch } from "@/kit/shell/GlobalSearch";
 import { PrototypeMenu } from "@/kit/shell/PrototypeMenu";
 import { AskAilaButton } from "@/kit/assistant/AskAilaButton";
 import { IconButton } from "@/kit/ui/Button";
+import { NotificationBell } from "../_notify/NotificationBell";
 import { Sidebar } from "./Sidebar";
 import { BASE } from "./href";
 
@@ -58,6 +59,7 @@ function AppFrame({ children }: { children: React.ReactNode }) {
         <div className="min-w-0 flex-1 max-w-[520px]"><GlobalSearch base={BASE} /></div>
         <div className="ml-auto flex items-center gap-2">
           <AskAilaButton />
+          <NotificationBell />
           <PrototypeMenu />
         </div>
       </header>

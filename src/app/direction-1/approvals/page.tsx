@@ -10,6 +10,7 @@ import { ButtonLink } from "@/kit/ui/Button";
 import { ListRow, RowList } from "@/kit/ui/ListRow";
 import { PageHeader } from "../_d1/PageHeader";
 import { Segmented } from "../_d1/Segmented";
+import { RangeList, readRange } from "./RangeList";
 import { Loadable } from "../_d1/Loadable";
 import { recordHref, to } from "../_d1/href";
 import { Review } from "./Review";
@@ -28,12 +29,14 @@ export default function ApprovalsPage() {
   const queue = approvalTasks(approvals);
   const higher = approvals.filter((a) => a.status === "Awaiting review" && approvalDetail[a.id]?.higher);
   const done = approvals.filter((a) => a.status !== "Awaiting review");
+  const range = readRange(params);
   const byId = new Map(approvals.map((a) => [a.id, a]));
 
   return (
     <div className="mx-auto max-w-[920px]">
       <PageHeader title="Approvals" description={queue.length ? `${queue.length} waiting on you, most urgent first` : "Nothing is waiting on you"}
         action={queue[0] && <ButtonLink href={to(queue[0].href)} icon={ArrowRight}>Review next</ButtonLink>} />
+      {range ? <RangeList approvals={approvals} range={range} /> : <>
       <div className="mb-4">
         <Segmented label="Approval queue" value={tab} onChange={setTab} options={[
           { value: "you", label: "Waiting on you", count: queue.length },
@@ -51,6 +54,7 @@ export default function ApprovalsPage() {
           {tab === "done" && done.map((a) => <ListRow key={a.id} title={a.title} meta={`Submitted ${ukDate(a.submitted)} by ${a.submittedBy}`} status={a.status} href={recordHref("approvals", a.id)} />)}
         </RowList>
       </Loadable>
+      </>}
     </div>
   );
 }

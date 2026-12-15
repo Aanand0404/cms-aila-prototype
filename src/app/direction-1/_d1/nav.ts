@@ -1,4 +1,4 @@
-import { Bell, Building2, CheckSquare, FileText, GitCompare, GraduationCap, Inbox, ShieldCheck, Upload, Users } from "lucide-react";
+import { Bell, Building2, CheckSquare, FileText, GitCompare, GraduationCap, LayoutDashboard, ShieldCheck, Upload, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 export type NavItem = { label: string; section: string; icon: LucideIcon; adminOnly?: boolean; count?: "approvals" | "notifications" };
@@ -8,7 +8,7 @@ export type NavGroup = { label?: string; items: NavItem[] };
 export const NAV: NavGroup[] = [
   {
     items: [
-      { label: "Needs you today", section: "", icon: Inbox },
+      { label: "Dashboard", section: "", icon: LayoutDashboard },
       { label: "Approvals", section: "approvals", icon: CheckSquare, count: "approvals" },
       { label: "Compliance", section: "compliance", icon: ShieldCheck },
     ],
