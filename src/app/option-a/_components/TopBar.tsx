@@ -1,15 +1,13 @@
 "use client";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Bell, Search } from "lucide-react";
-import { useStore } from "@/kit/data/store";
+import { Search } from "lucide-react";
 import { AskAilaButton } from "../_assistant/AskAilaButton";
 import { A } from "./nav";
+import { NotificationBell } from "./notifications/NotificationBell";
 
 /** AILA-style header utilities: record search, Ask AILA, notifications. Page titles and primary actions live in PageHeader. */
 export function TopBar() {
-  const unread = useStore((s) => s.notifications.filter((n) => n.unread).length);
   const [q, setQ] = useState("");
   const router = useRouter();
   return (
@@ -25,10 +23,7 @@ export function TopBar() {
       </form>
       <div className="ml-auto flex items-center gap-2">
         <AskAilaButton />
-        <Link href={`${A}/notifications`} aria-label={`Notifications, ${unread} unread`} title="Notifications" className="relative inline-flex items-center justify-center w-10 h-10 rounded-[6px] text-heading hover:bg-surface-2">
-          <Bell size={18} aria-hidden />
-          {unread > 0 && <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary text-[11px] font-bold flex items-center justify-center">{unread}</span>}
-        </Link>
+        <NotificationBell />
       </div>
     </header>
   );

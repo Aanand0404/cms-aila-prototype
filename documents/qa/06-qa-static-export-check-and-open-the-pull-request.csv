@@ -1,0 +1,10 @@
+Tester,View,Page,Area,Requirements,Test case,Steps,Expected,Actual,Result,Severity,Screenshot,Console errors,Suggested fix
+"QA, static export check and open the pull request","Build","/","Static export","Static export","Build produces out/ with BASE_PATH empty","1. npm run build 2. ls out","out/ exists","Build passed, out/ produced",Pass,None,,,
+"QA, static export check and open the pull request","Build","vercel.json","Deploy config","framework null","vercel.json keeps framework null","1. cat vercel.json","""framework"": null","Present with outputDirectory out",Pass,None,,,
+"QA, static export check and open the pull request","Build","repo","Tests","Regression","npm test, tsc, eslint","1. Run each","No failures","All passed",Pass,None,,,
+"QA, static export check and open the pull request","axe, Admin and SAT pages, 1440px","/option-a/","WCAG 2.2 AA","WCAG 2.2 AA","Tier legend label in name (2.5.3)","1. Run axe","0 violations","Failed first (3 buttons). Fixed by removing aria-label and using visible text plus hidden text; rerun 0 violations",Pass,None,,,
+"QA, static export check and open the pull request","axe","/option-a/notifications/;/option-a/attention/","WCAG 2.2 AA","WCAG 2.2 AA","axe on notifications and attention","1. Run axe","0 violations","0 violations",Pass,None,,,
+"QA, static export check and open the pull request","375, 768, 1024, 1400px","/option-a/;/option-a/notifications/;/option-a/attention/","Responsive","375px","No overflow, no console errors","1. Open each at four widths","0px overflow","12 of 12 clean",Pass,None,,,
+"QA, static export check and open the pull request","Wording","/option-a/","Copy","","Singular 'contract'","1. Check 1-count labels","1 contract","Fixed in Dashboard, WeekBars, TierDonut",Pass,None,,,
+"QA, static export check and open the pull request","Code search","src/app/option-a","Tiers","No Gold","No Gold tier","1. grep -i gold","No matches","No matches",Pass,None,,,
+"QA, static export check and open the pull request","Secrets","repo","Security","","gitleaks run_check","1. run_check SEC-SECRETS","Scan result","Tool errored: unrecognized arguments --paths",Blocked,None,,,Platform runs it itself

@@ -49,7 +49,7 @@ function UsersScreen() {
         <label htmlFor="u-status" className="sr-only">Status</label><select id="u-status" className={sel} value={status} onChange={(e) => setStatus(e.target.value)}><option value="">All statuses</option>{["Active", "Invited", "Suspended"].map((r) => <option key={r}>{r}</option>)}</select>
       </div>
       <Card title={`People (${rows.length})`}>
-        <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[760px]">
+        <div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[760px]">
           <thead><tr className="text-left text-muted bg-surface-2">{["Name", "Email", "Role", "Status", "Action"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>{rows.map((u) => (
             <tr key={u.id} className="border-t border-line"><td className="px-5 py-3 font-semibold">{u.name}{u.name === userName && <span className="ml-2 text-[12px] text-muted">(you)</span>}</td><td className="px-5">{u.email}</td><td className="px-5">{userRoleLabel(u.role)}</td><td className="px-5"><StatusPill status={u.status} /></td>

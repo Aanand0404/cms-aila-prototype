@@ -18,8 +18,8 @@ export default function ImportContract() {
       <PageHeader title="Import Contract" badge={<SampleTag />} />
       <Tabs base={`${A}/import`} active={tab} tabs={[{ key: "one", label: "One contract" }, { key: "several", label: "Several contracts" }]} />
       <Card title={tab === "one" ? "Contract type" : "Contract types"}>
-                <ul className="grid gap-3 max-w-[720px]">{CHOICES.map((c) => (
-          <li key={c.title}><Link href={tab === "one" ? `${A}/contracts/new/${c.type}` : `${A}/bulk-upload?type=${c.type}`} className="flex items-center gap-4 rounded-[10px] bg-surface-2 p-4 hover:bg-tint">
+                <ul className="max-w-[720px] divide-y divide-line border-y border-line">{CHOICES.map((c) => (
+          <li key={c.title}><Link href={tab === "one" ? `${A}/contracts/new/${c.type}` : `${A}/bulk-upload?type=${c.type}`} className="flex items-center gap-4 px-2 py-4 hover:bg-tint">
             <span className="flex-1"><span className="block font-semibold text-[15px]">{c.title}</span><span className="block text-[13px] text-muted">{c.body}</span></span>
           </Link></li>
         ))}</ul>

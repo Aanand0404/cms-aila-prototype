@@ -26,7 +26,7 @@ export default function Variations() {
       <Tabs base={`${A}/variations`} active={tab} tabs={[{ key: "field", label: "Field variations", count: field.length }, { key: "agreements", label: "Variation Agreements", count: agreements.length }]} />
       <Card>
         {rows.length === 0 ? <EmptyState icon={GitPullRequestArrow} message="No variations requested." actionLabel="Request a change" onAction={() => openPanel()} /> : (
-          <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[760px]">
+          <div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[760px]">
             <thead><tr className="text-left text-muted bg-surface-2">{["Reference", "Change", "Document", "Organisation", "Requested", "By", "Status"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
             <tbody>{rows.map((v) => { const k = contracts.find((c) => c.id === v.contractId); return (
               <tr key={v.id} className="border-t border-line"><td className="px-5 py-3 font-semibold">{v.ref}</td><td className="px-5">{v.change}</td>

@@ -34,7 +34,7 @@ export default function Companies() {
         <select id="f-course" className={sel} value={course} onChange={(e) => setCourse(e.target.value)}><option value="">All courses</option>{COURSES.map((m) => <option key={m}>{m}</option>)}</select>
       </div>
       <Card>
-        <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[860px]">
+        <div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[860px]">
           <thead><tr className="text-left text-muted bg-surface-2">{["Company", "Legal name", "Frameworks", "Projects", "Students", "Membership", "Action"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>{rows.map((c) => { const n = companyCounts(c.id); return (
             <tr key={c.id} className="border-t border-line hover:bg-surface-2">
