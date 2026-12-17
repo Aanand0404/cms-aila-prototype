@@ -2,12 +2,12 @@
   "run_id": "9ca05e1b-bd24-483a-94d1-a146924c11a7",
   "build_id": "",
   "environment": "",
-  "generated_at": "2026-12-17T13:28:09+00:00",
+  "generated_at": "2026-12-17T13:33:29+00:00",
   "status": "failed",
   "counts": {
     "fail": 15,
-    "blocked": 6,
-    "pass": 88
+    "blocked": 7,
+    "pass": 96
   },
   "open_by_severity": {
     "critical": 3,
@@ -16,6 +16,7 @@
   },
   "requirements_covered": [
     "360px sticky rail",
+    "375px",
     "AC-axe",
     "AC-build",
     "AC-focus",
@@ -68,6 +69,7 @@
     "Needs attention capped at 5",
     "Netlify and Vercel",
     "New tests",
+    "No Gold",
     "No interactive controls under 24px (WCAG 2.5.8)",
     "No sideways scroll",
     "Notification dates relative to today (17/12/2026)",
@@ -80,6 +82,7 @@
     "Plural wording in chart labels",
     "Record context",
     "Record pages",
+    "Regression",
     "Resets on role change",
     "Role permissions",
     "Root index.html",
@@ -109,6 +112,7 @@
     "Works on every page",
     "axe clean",
     "dropdown",
+    "framework null",
     "keyboard",
     "list",
     "no 404s",
@@ -136,11 +140,12 @@
     "Check the screens and states",
     "QA, redeploy preview, package zip and open the pull request",
     "QA, screenshots and pull request",
+    "QA, static export check and open the pull request",
     "Verify all directions and open the pull request",
     "Verify, export, document and open the pull request",
     "Verify, open single PR and package delivery"
   ],
-  "checks": 136,
+  "checks": 145,
   "evidence": [
     ".ensembleon/evidence/resp-matrix/direction-3-contracts-id-k12-375.png",
     "None",

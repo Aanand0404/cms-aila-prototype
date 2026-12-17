@@ -10,8 +10,8 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 |---|---|
 | Build | not recorded |
 | Environment | not recorded |
-| Checks recorded | 136 |
-| Passed / failed / blocked | 88 / 15 / 6 |
+| Checks recorded | 145 |
+| Passed / failed / blocked | 96 / 15 / 7 |
 
 ## Open failures
 
@@ -43,19 +43,20 @@ This recommendation is advisory. The designated AIDAVIEW product, engineering or
 | Run axe on changed screens | Run by the platform check |
 | gitleaks | 5 generic-api-key hits, all in .next build output or documents/defect-approvals.json from  |
 | npm audit | 1 high in next 15.5.29 postcss chain, no fix available, pre-existing |
+| gitleaks run_check | Tool errored: unrecognized arguments --paths |
 
 ## Requirement coverage
 
 |  |  |
 |---|---|
-| Covered | 360px sticky rail, AC-axe, AC-build, AC-focus, AC-host, AC-phone, AC-routes, All five states present, Approvals, Approve or return, Ask AILA behaviour unchanged, Bell with unread count, Calm home, Calm uncluttered screens, Check expiring contracts, Close via X, Consistent role name, Contrast in dark theme, Custom date range with validation, Dashboard view, Deep links and refresh, Design 1, Design 2, Design 3, Design 4, Design 5, Design 6, Devices: phone nice to have, Direction 1 covers every CMS screen, Done-when 1, Done-when 2, Donut and bars keyboard and click filtering, Dropdown fits phone width, Empty filter state, Empty/loading/error states work, Every route loads, Every route loads with no 404s or console errors, Existing page (not changed by mission), Find and update a company record, Find and update a student, Focus order and visible focus, Focus return, Focus trapped and returned to button, Home view toggle default Both, Landing compares three directions, Loading states work, Mark all as read, Matches the approved HTML mockup, Morning brief with one action per line, Must not change other screens, Needs attention capped at 5, Netlify and Vercel, New tests, No interactive controls under 24px (WCAG 2.5.8), No sideways scroll, Notification dates relative to today (17/12/2026), Option A pages, Palette, Phone does not break, Phone nice to have, Phone should not break, Plain wording, Plural wording in chart labels, Record context, Record pages, Resets on role change, Role permissions, Root index.html, SAT does not see admin-only items, SAT never reaches Users, Sample data clarity, See all, Short empty state, Side panel, Slide-over behaviour, Slide-over opens from right, Stack below 1100px, Static export, Tier strip and range chips filter the page, Tiers have no Gold, Trigger selector, Two-line rows, Up next checkboxes, View as table option on both charts, View toggle remembered in localStorage, WCAG 1.4.3, WCAG 2.2 AA, WCAG 2.4.3, WCAG 2.4.7, WCAG 2.5.3 Label in Name, Wording consistent with the Needs attention caption, Works on every page, axe clean, dropdown, keyboard, list, no 404s, one primary action, permissions, record, severity in words, upload |
+| Covered | 360px sticky rail, 375px, AC-axe, AC-build, AC-focus, AC-host, AC-phone, AC-routes, All five states present, Approvals, Approve or return, Ask AILA behaviour unchanged, Bell with unread count, Calm home, Calm uncluttered screens, Check expiring contracts, Close via X, Consistent role name, Contrast in dark theme, Custom date range with validation, Dashboard view, Deep links and refresh, Design 1, Design 2, Design 3, Design 4, Design 5, Design 6, Devices: phone nice to have, Direction 1 covers every CMS screen, Done-when 1, Done-when 2, Donut and bars keyboard and click filtering, Dropdown fits phone width, Empty filter state, Empty/loading/error states work, Every route loads, Every route loads with no 404s or console errors, Existing page (not changed by mission), Find and update a company record, Find and update a student, Focus order and visible focus, Focus return, Focus trapped and returned to button, Home view toggle default Both, Landing compares three directions, Loading states work, Mark all as read, Matches the approved HTML mockup, Morning brief with one action per line, Must not change other screens, Needs attention capped at 5, Netlify and Vercel, New tests, No Gold, No interactive controls under 24px (WCAG 2.5.8), No sideways scroll, Notification dates relative to today (17/12/2026), Option A pages, Palette, Phone does not break, Phone nice to have, Phone should not break, Plain wording, Plural wording in chart labels, Record context, Record pages, Regression, Resets on role change, Role permissions, Root index.html, SAT does not see admin-only items, SAT never reaches Users, Sample data clarity, See all, Short empty state, Side panel, Slide-over behaviour, Slide-over opens from right, Stack below 1100px, Static export, Tier strip and range chips filter the page, Tiers have no Gold, Trigger selector, Two-line rows, Up next checkboxes, View as table option on both charts, View toggle remembered in localStorage, WCAG 1.4.3, WCAG 2.2 AA, WCAG 2.4.3, WCAG 2.4.7, WCAG 2.5.3 Label in Name, Wording consistent with the Needs attention caption, Works on every page, axe clean, dropdown, framework null, keyboard, list, no 404s, one primary action, permissions, record, severity in words, upload |
 | Failed | Calm home, Calm uncluttered screens, Check expiring contracts, Design 2, Design 5, Design 6, Existing page (not changed by mission), Find and update a company record, Phone should not break, Sample data clarity, one primary action |
 | Not tested | none |
 
 ## Limitations
 
 - The build and environment were not recorded, so this report cannot say exactly what it assessed.
-- 6 check(s) could not run and were not retried.
+- 7 check(s) could not run and were not retried.
 - 4 failure(s) have no screenshot.
 
 Full results: `documents/qa-report.csv`.
