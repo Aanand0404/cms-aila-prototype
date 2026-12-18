@@ -8,6 +8,7 @@ import { useStore } from "@/kit/data/store";
 import { ORG } from "@/kit/data/cms";
 import { A, NAV_GROUPS, isActive } from "./nav";
 import { ReportIssueDialog } from "./ReportIssueDialog";
+import { Logo } from "./Logo";
 
 /** Label shown beside the icon rail on hover or keyboard focus when the sidebar is collapsed. */
 function RailTip({ text }: { text: string }) {
@@ -20,7 +21,7 @@ function RailTip({ text }: { text: string }) {
 
 type Props = { onNavigate?: () => void; collapsed?: boolean; onToggle?: () => void };
 
-/** On desktop the sidebar collapses to a 72px icon rail (onToggle); the phone drawer always shows it in full. */
+/** On desktop the slim sidebar (224px) collapses to a 64px icon rail (onToggle); the phone drawer always shows it in full. */
 export function Sidebar({ onNavigate, collapsed = false, onToggle }: Props) {
   const path = usePathname();
   const { isAdmin, userName, role } = useRole();
@@ -35,9 +36,8 @@ export function Sidebar({ onNavigate, collapsed = false, onToggle }: Props) {
     <nav aria-label="Main" className="on-dark flex min-h-full flex-col bg-sidebar text-sidebar-text px-3 py-6">
       <div className={`flex items-center mb-4 ${collapsed ? "justify-center" : ""}`}>
         {!collapsed && (
-          <Link href={A} onClick={onNavigate} className="flex items-center px-2" >
-            <span className="font-display text-[26px] font-bold tracking-[0.12em] text-sidebar-text leading-none">AILA</span>
-            <span className="ml-2 text-[12px] uppercase tracking-wider text-sidebar-muted">CMS</span>
+          <Link href={A} onClick={onNavigate} aria-label="AILA CMS home" className="flex items-center px-2 py-1">
+            <Logo height={22} />
           </Link>
         )}
         {onToggle && (

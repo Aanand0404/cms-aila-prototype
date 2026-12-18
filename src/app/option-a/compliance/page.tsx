@@ -30,7 +30,7 @@ export default function Compliance() {
         <select id="f-org" value={org} onChange={(e) => setOrg(e.target.value)} className="h-10 rounded-[6px] border border-line bg-surface px-3 text-[14px]"><option value="">All organisations</option>{companies.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select>
       </div>
       <Card>
-        <div className="overflow-x-auto -mx-5" tabIndex={0} role="region" aria-label="Compliance documents"><table className="w-full text-[13px] min-w-[1180px]">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Compliance documents"><table className="w-full text-[13px] min-w-[1180px]">
           <thead><tr className="text-left text-muted bg-surface-2">{HEAD.map((h) => <th key={h} className="px-4 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>{rows.map((d) => (
             <tr key={d.id} className="border-t border-line align-top">

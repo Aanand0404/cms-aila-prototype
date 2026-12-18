@@ -9,9 +9,10 @@ export function SampleTag() {
 
 export function Card({ title, action, children, className = "" }: { title?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`rounded-[12px] border border-line bg-surface ${className}`}>
-      {title && <div className="flex items-center gap-3 px-5 pt-4 pb-3"><h2 className="text-[16px] font-bold flex-1">{title}</h2>{action}</div>}
-      <div className="px-5 pb-5">{children}</div>
+    // Calm Inbox (Direction 1): no box, no fill. Sections are separated by spacing and a thin top divider.
+    <section className={`border-t border-line pt-4 pb-2 ${className}`}>
+      {title && <div className="flex items-center gap-3 pb-3"><h2 className="text-[16px] font-bold flex-1">{title}</h2>{action}</div>}
+      <div>{children}</div>
     </section>
   );
 }

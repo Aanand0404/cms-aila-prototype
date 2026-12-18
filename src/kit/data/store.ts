@@ -31,6 +31,7 @@ export const setContract = (id: string, patch: Partial<Contract>) =>
   update((s) => ({ ...s, contracts: s.contracts.map((c) => (c.id === id ? { ...c, ...patch } : c)) }));
 export const setVariationStatus = (id: string, status: Variation["status"]) =>
   update((s) => ({ ...s, variations: s.variations.map((v) => (v.id === id ? { ...v, status } : v)) }));
+export const markRead = (id: string) => update((s) => ({ ...s, notifications: s.notifications.map((n) => (n.id === id ? { ...n, unread: false } : n)) }));
 export const markAllRead = () => update((s) => ({ ...s, notifications: s.notifications.map((n) => ({ ...n, unread: false })) }));
 export const removeNotification = (id: string) => update((s) => ({ ...s, notifications: s.notifications.filter((n) => n.id !== id) }));
 export const setUser = (id: string, patch: Partial<User>) =>

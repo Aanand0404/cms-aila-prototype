@@ -49,7 +49,7 @@ export default function Students() {
         <input id="s-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search students" className="w-full h-10 rounded-[6px] border border-line bg-surface pl-9 pr-3 text-[14px]" />
       </div>
       <Card>
-        <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[820px]">
+        <div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[820px]">
           <thead><tr className="text-left text-muted bg-surface-2">{["Student", "Email", "Degree", "Company", "Status", "Action"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>{rows.map((s) => { const p = studentFacts(s).placement; return (
             <tr key={s.id} className="border-t border-line hover:bg-surface-2">

@@ -29,7 +29,7 @@ export default function BulkUpload() {
       <PageHeader title="Bulk Upload" badge={<SampleTag />} />
       <div className="grid md:grid-cols-3 gap-4 mb-6">
         {UPLOAD_KINDS.map((k) => { return (
-          <Link key={k.kind} href={`${A}/bulk-upload?type=${k.kind}`} className="rounded-[12px] bg-surface-2 p-5 hover:bg-tint">
+          <Link key={k.kind} href={`${A}/bulk-upload?type=${k.kind}`} className="border-l border-line px-4 py-3 hover:bg-tint">
             <h2 className="font-bold text-[16px] text-heading">{k.label}</h2>
           </Link>); })}
       </div>

@@ -56,7 +56,7 @@ export default function Contracts() {
         <select id="c-status" value={status} onChange={(e) => setStatus(e.target.value)} className="h-10 rounded-[6px] border border-line bg-surface px-3 text-[14px]"><option value="">All statuses</option>{[...new Set(ofType.map((c) => c.status))].map((s) => <option key={s} value={s}>{contractStatusLabel(s)}</option>)}</select>
       </div>
       <Card>
-        <div className="overflow-x-auto -mx-5"><table className="w-full text-[13px] min-w-[860px]">
+        <div className="overflow-x-auto"><table className="w-full text-[13px] min-w-[860px]">
           <thead><tr className="text-left text-muted bg-surface-2">{[...cols.map(([h]) => h), "Action"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody>{rows.map((c) => (
             <tr key={c.id} className="border-t border-line hover:bg-surface-2">

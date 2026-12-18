@@ -7,6 +7,7 @@ import { Button } from "@/kit/ui/Button";
 import { TextField } from "@/kit/ui/Field";
 import { useRole, type Role } from "@/kit/role/RoleContext";
 import { useToast } from "@/kit/ui/Toast";
+import { Logo } from "../_components/Logo";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,7 +38,7 @@ export default function LoginPage() {
   return (
     <div className="min-h-screen grid lg:grid-cols-[1fr_520px]">
       <div className="hidden lg:flex flex-col justify-between on-dark bg-sidebar text-sidebar-text p-12">
-        <div className="flex items-center gap-2"><span className="text-[26px] font-bold tracking-[0.12em]">AILA</span><span className="text-[12px] uppercase tracking-wider text-sidebar-muted">CMS</span></div>
+        <Logo height={30} />
         <div>
           <h2 className="font-display text-[40px] font-bold leading-tight max-w-[520px] !text-sidebar-text">Placements, contracts and compliance.</h2>
         </div>

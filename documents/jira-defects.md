@@ -1,6 +1,6 @@
 # Jira defects, awaiting triage
 
-24 prepared, 7 at Medium severity or above.
+15 prepared, 5 at Medium severity or above.
 
 **Nothing here has been filed.** These were produced by automated checks and have not been seen by a person. Keep, edit or drop each one, then raise the ones that are real. Filing straight from automated output puts unverified findings on the board and costs the team's trust in the system.
 
@@ -22,7 +22,7 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Find and update a company record
 
 **Evidence.**
@@ -47,7 +47,7 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Check expiring contracts
 
 **Evidence.**
@@ -72,61 +72,11 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Phone should not break
 ```
 
-## 4. [Medium] Rows readable
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Rows readable
-**Where.** /direction-3/approvals/
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Wrap titles and move status below
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Phone secondary
-
-**Evidence.**
-- documents/screenshots/ux-d3-approvals-375.png
-```
-
-## 5. [Medium] SAT view
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** SAT view
-**Where.** /direction-1/approvals/
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Exclude items submitted by the viewer from their queue
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Admins and SATs can approve
-
-**Evidence.**
-- documents/screenshots/ux-d1-sat-approvals-1440.png
-```
-
-## 6. [Medium] List-state buttons (Loading, Empty, Error) change nothing
+## 4. [Medium] List-state buttons (Loading, Empty, Error) change nothing
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -144,10 +94,10 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 ```
 
-## 7. [Medium] SAT sees own submission
+## 5. [Medium] SAT sees own submission
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -165,13 +115,13 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 
 **Evidence.**
 - documents/screenshots/ux-d1-sat-approvals-1440.png
 ```
 
-## 8. [Low] Change line reads in plain words  _(low severity: may not need its own ticket)_
+## 6. [Low] Change line reads in plain words  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -189,14 +139,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Design 2, Design 6
 
 **Evidence.**
 - documents/screenshots/qa2-list-1440.png
 ```
 
-## 9. [Low] Empty list state shows the short empty message  _(low severity: may not need its own ticket)_
+## 7. [Low] Empty list state shows the short empty message  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -214,14 +164,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Design 6
 
 **Evidence.**
 - documents/screenshots/qa2-empty-1440.png
 ```
 
-## 10. [Low] Loading and Error list states render  _(low severity: may not need its own ticket)_
+## 8. [Low] Loading and Error list states render  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -239,14 +189,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Design 6
 
 **Evidence.**
 - documents/screenshots/qa2-empty-1440.png
 ```
 
-## 11. [Low] Badge matches the visible count  _(low severity: may not need its own ticket)_
+## 9. [Low] Badge matches the visible count  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -264,14 +214,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Design 5
 
 **Evidence.**
 - documents/screenshots/qa2-list-1440.png
 ```
 
-## 12. [Low] Title and actions layout  _(low severity: may not need its own ticket)_
+## 10. [Low] Title and actions layout  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -289,186 +239,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Existing page (not changed by mission)
 
 **Evidence.**
 - documents/screenshots/record-phone-375.png
 ```
 
-## 13. [Low] Loading skeleton  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Loading skeleton
-**Where.** /direction-1/?state=loading
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Hide the count while loading
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Empty/loading/error states work
-
-**Evidence.**
-- documents/screenshots/ux-d1-home-loading-1440.png
-```
-
-## 14. [Low] Error state  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Error state
-**Where.** /direction-1/approvals/?state=error
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Hide counts in the error state
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Empty/loading/error states work
-
-**Evidence.**
-- documents/screenshots/ux-d1-approvals-error-1440.png
-```
-
-## 15. [Low] Empty state  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Empty state
-**Where.** /direction-1/contracts/?state=empty
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Hide the total when empty
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Empty/loading/error states work
-
-**Evidence.**
-- documents/screenshots/ux-d1-contracts-empty-1440.png
-```
-
-## 16. [Low] Search placeholder fits  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Search placeholder fits
-**Where.** /direction-2/
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Shorten placeholder or widen the box
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-
-**Evidence.**
-- documents/screenshots/ux-d2-home-error-1440.png
-```
-
-## 17. [Low] Student field and truncation  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Student field and truncation
-**Where.** /direction-3/contracts/?id=k12
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Show a dash for no student and allow wrapping
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-
-**Evidence.**
-- documents/screenshots/ux-d3-k12-1440.png
-```
-
-## 18. [Low] Menu closes after choice  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Menu closes after choice
-**Where.** /direction-1/approvals/
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Close the menu on role choice
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-
-**Evidence.**
-- documents/screenshots/ux-d1-sat-approvals-1440.png
-```
-
-## 19. [Low] Compare with user mockup  _(low severity: may not need its own ticket)_
-
-Root cause is **hypothesis**. Confirm it before acting.
-
-```
-Found by automated testing. **This has not been triaged by a person.**
-
-**What failed.** Compare with user mockup
-**Where.** /direction-1/approvals/
-**How often.** 1 check(s): unlabelled
-
-**Root cause (hypothesis).** Not established. A tester suggested: Decide whether to adopt the mockup row layout
-
-This cause is a hypothesis, not a finding. Confirm it before acting on it.
-
-**What was tested.**
-- Build: not recorded
-- Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
-- Requirements: Design system: AILA dev
-
-**Evidence.**
-- documents/screenshots/ux-d1-nav-collapsed-1440.png
-```
-
-## 20. [Low] Count items on Needs you today  _(low severity: may not need its own ticket)_
+## 11. [Low] Count items on Needs you today  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -486,14 +264,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Calm uncluttered screens, one primary action
 
 **Evidence.**
 - documents/screenshots/qa5-d1-after-escape-375.png
 ```
 
-## 21. [Low] Read the greeting date  _(low severity: may not need its own ticket)_
+## 12. [Low] Read the greeting date  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -511,14 +289,14 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Sample data clarity
 
 **Evidence.**
 - documents/screenshots/qa5-d1-home-375.png
 ```
 
-## 22. [Low] Sample data  _(low severity: may not need its own ticket)_
+## 13. [Low] Sample data  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -536,10 +314,10 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 ```
 
-## 23. [Low] Advisory  _(low severity: may not need its own ticket)_
+## 14. [Low] Advisory  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -557,10 +335,10 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 ```
 
-## 24. [Low] Home lists only a few items  _(low severity: may not need its own ticket)_
+## 15. [Low] Home lists only a few items  _(low severity: may not need its own ticket)_
 
 Root cause is **hypothesis**. Confirm it before acting.
 
@@ -578,7 +356,7 @@ This cause is a hypothesis, not a finding. Confirm it before acting on it.
 **What was tested.**
 - Build: not recorded
 - Environment: not recorded
-- Run: 400e8685-7f17-4644-98dd-2596aad1c593
+- Run: 9ca05e1b-bd24-483a-94d1-a146924c11a7
 - Requirements: Calm home
 
 **Evidence.**
